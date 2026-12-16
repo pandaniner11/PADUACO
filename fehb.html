@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en" data-track="fed">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKV22ZMCNZ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TKV22ZMCNZ');</script>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FEHB · Federal Employees Health Benefits — Padua Co</title>
-<meta name="description" content="FEHB — Federal Employees Health Benefits. What to look at before you retire. Padua Co LLC is a private company, not a government agency.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medical plan in retirement: FEHB and TRICARE — Padua Co</title>
+<meta name="description" content="What happens to your health coverage (FEHB or TRICARE) when you retire, what you need to do, and simple tips. Padua Co LLC is a private company, not a government agency.">
 <link rel="canonical" href="https://www.paduaco.com/fehb">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,76 +16,116 @@
 <link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Gloock',Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;color:#181818;background:#FAF7EF;overflow-x:hidden}
-.serif{font-family:'Gloock',Georgia,'Times New Roman',serif}
-.label{font-size:15px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-.btn-primary{display:inline-flex;align-items:center;gap:12px;background:#B59410;color:#181818;font-weight:700;font-size:15px;letter-spacing:.04em;padding:clamp(14px,1.6vh,18px) clamp(26px,3vw,36px);border-radius:6px;text-decoration:none;transition:background .2s,transform .15s;box-shadow:0 4px 16px -4px rgba(181,148,16,.4)}
-.btn-primary:hover{background:#8E7410;transform:translateY(-1px)}
-/* ── Benefits tab bar ── */
-.benefit-bar{background:#181818;border-top:1px solid rgba(181,148,16,.25);border-bottom:1px solid rgba(181,148,16,.25)}
-.benefit-bar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(20px,4.5vw,60px);height:48px;padding:0 clamp(16px,5vw,48px);overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-.benefit-bar-inner::-webkit-scrollbar{display:none}
-.benefit-bar a{position:relative;flex:none;display:block;height:48px;line-height:48px;color:rgba(255,255,255,.82);font-size:14px;font-weight:600;letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:color .2s}
-.benefit-bar a:hover,.benefit-bar a:focus-visible{color:#fff}
-.benefit-bar a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#B59410;transform:scaleX(0);transition:transform .22s cubic-bezier(.22,.7,.2,1)}
-.benefit-bar a:hover::after,.benefit-bar a:focus-visible::after{transform:scaleX(1)}
-.benefit-bar a[aria-current="page"]{color:#B59410}
-.benefit-bar a[aria-current="page"]::after{transform:scaleX(1)}
-@media(max-width:768px){.benefit-bar-inner{justify-content:flex-start;gap:26px}}
-.topnav{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,5vw,48px);background:#181818}
-.prog-head{background:#181818;color:#fff;padding:clamp(44px,7vh,76px) clamp(20px,5vw,48px)}
-.prog-head .wrap{max-width:1100px;margin:0 auto}
-.slot{max-width:1100px;margin:0 auto;padding:clamp(40px,6vh,72px) clamp(20px,5vw,48px)}
-.slot-box{border:1px dashed rgba(24,24,24,.3);border-radius:10px;padding:clamp(28px,5vw,48px);text-align:center;background:rgba(255,255,255,.55)}
-.foot{background:#181818;color:rgba(255,255,255,.5);padding:36px clamp(20px,5vw,48px);font-size:14px;line-height:1.7}
-.foot a{color:rgba(255,255,255,.75)}
+:root{--ink:#181818;--gold:#B59410;--gold-d:#8E7410;--cream:#FAF7EF;--g1:#585858;--g2:#6B6B6B;--g3:#9A9A9A;--f:'Gloock',Georgia,'Times New Roman',serif}
+html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en],html[data-track=fed] [data-t=mil],html[data-track=mil] [data-t=fed]{display:none!important}
+body{font-family:var(--f);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit}
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,5vw,48px);background:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);font-size:15px;letter-spacing:.02em;padding:10px 22px;border-radius:6px;text-decoration:none;transition:background .2s}
+.btn:hover,.btn:focus-visible{background:var(--gold-d)}
+.bar{background:var(--ink);border-top:1px solid rgba(181,148,16,.25);border-bottom:1px solid rgba(181,148,16,.25)}
+.bar div{max-width:1100px;margin:0 auto;display:flex;justify-content:center;gap:clamp(18px,4vw,52px);height:48px;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.bar div::-webkit-scrollbar{display:none}
+.bar a{flex:none;line-height:48px;color:rgba(255,255,255,.82);font-size:15px;text-decoration:none;white-space:nowrap}
+.bar a:hover,.bar a:focus-visible{color:#fff}
+.bar a[aria-current]{color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+@media(max-width:768px){.bar div{justify-content:flex-start;gap:26px}}
+.hero{background:var(--ink);color:#fff;padding:clamp(44px,7vh,72px) 24px 40px}
+.hero-in{max-width:820px;margin:0 auto}
+.kick{color:var(--gold);font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font-weight:400;font-size:clamp(34px,5.5vw,58px);line-height:1.06;letter-spacing:-.01em;margin:12px 0}
+.sub{color:rgba(255,255,255,.72);font-size:17px;line-height:1.6;margin-bottom:24px}
+.note{color:var(--gold);font-size:15px;margin:-12px 0 20px}
+.toggles{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:inline-flex;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:3px;gap:2px}
+.seg button{font:15px var(--f);border:0;background:none;color:#fff;padding:9px 18px;border-radius:999px;cursor:pointer;opacity:.75;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--ink);opacity:1}
+.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.path{max-width:820px;margin:0 auto;padding:40px 24px 10px}
+.phase{display:flex;align-items:center;gap:12px;margin:28px 0 8px;font-size:clamp(24px,3.5vw,30px)}
+.phase b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--gold);font-weight:400;font-size:16px;flex:none}
+.step{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding:18px 0 18px 30px;border-left:2px solid var(--gold);margin-left:17px}
+.step::before{content:"";position:absolute;left:-8px;top:27px;width:14px;height:14px;border-radius:50%;background:var(--cream);border:2px solid var(--gold)}
+.step.nopic{grid-template-columns:minmax(0,1fr)}
+.pic svg{width:96px;height:auto;display:block}
+.tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:4px;margin-bottom:8px}
+.tag.happens{background:#ECE7DA;color:var(--g1)}.tag.do{background:var(--gold);color:var(--ink)}.tag.tips{background:var(--ink);color:var(--gold)}
+.step h3{font-weight:400;font-size:25px;line-height:1.2}
+.step p{margin-top:6px;font-size:18px;line-height:1.55;color:#333}
+@media(max-width:560px){.step{grid-template-columns:minmax(0,1fr)}.pic svg{width:80px}}
+.check{max-width:820px;margin:24px auto 0;padding:0 24px}
+.check-box{background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:24px}
+.check-box h2{font-weight:400;font-size:26px;margin-bottom:10px}
+.check-box label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font-size:18px;cursor:pointer}
+.check-box input{width:22px;height:22px;accent-color:var(--gold);margin-top:1px;flex:none}
+.cta{text-align:center;padding:clamp(48px,8vh,88px) 24px}
+.cta h2{font-weight:400;font-size:clamp(30px,4.5vw,44px)}
+.cta p{margin-top:10px;color:var(--g1);font-size:18px}
+.cta .btn{font-size:18px;padding:16px 34px;margin-top:22px;box-shadow:0 4px 16px -4px rgba(181,148,16,.4)}
+.foot{background:var(--ink);color:rgba(255,255,255,.55);padding:36px clamp(20px,5vw,48px);font-size:14px;line-height:1.7}
+.foot a{color:rgba(255,255,255,.8)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<nav class="topnav">
-  <a href="/" style="display:flex;align-items:center;"><img src="assets/logo-white.png" alt="Padua Co" style="height:36px;width:auto;"></a>
-  <a href="/review" class="btn-primary" style="font-size:15px;padding:10px 22px;box-shadow:none;">Find out. <span style="font-size:15px;line-height:1;">→</span></a>
-</nav>
+<nav class="topnav"><a href="/" style="display:flex;align-items:center"><img src="assets/logo-white.png" alt="Padua Co" style="height:36px;width:auto"></a>
+<a href="/review" class="btn">Find out. →</a></nav>
 
-<nav class="benefit-bar" aria-label="Federal benefit programs">
-    <div class="benefit-bar-inner">
-      <a href="/fers">FERS</a>
-      <a href="/fehb" aria-current="page">FEHB</a>
-      <a href="/fegli">FEGLI</a>
-      <a href="/tsp">TSP</a>
-      <a href="/fsafeds">FSAFEDS</a>
-      <a href="/fedvip">FEDVIP</a>
-    </div>
-  </nav>
+<nav class="bar" aria-label="Federal benefit programs"><div><a href="/fers"><span data-l="en">FERS</span><span data-l="es">FERS</span></a><a href="/fehb" aria-current="page"><span data-l="en">Medical plan</span><span data-l="es">Plan médico</span></a><a href="/fegli"><span data-l="en">Life insurance</span><span data-l="es">Seguro de vida</span></a><a href="/tsp"><span data-l="en">TSP</span><span data-l="es">TSP</span></a><a href="/fsafeds"><span data-l="en">FSAFEDS</span><span data-l="es">FSAFEDS</span></a><a href="/fedvip"><span data-l="en">FEDVIP</span><span data-l="es">FEDVIP</span></a></div></nav>
 
-<header class="prog-head">
-  <div class="wrap">
-    <div class="label" style="color:#B59410;margin-bottom:14px;">FEHB</div>
-    <h1 class="serif" style="font-weight:600;letter-spacing:-.02em;line-height:1.08;font-size:clamp(36px,5.5vw,64px);">Federal Employees Health Benefits</h1>
-    <p style="margin-top:18px;max-width:60ch;font-size:16px;line-height:1.7;color:rgba(255,255,255,.72);">Your health coverage is one of the pieces a specialist walks through with you on the review call — what you have now, and what changes when you retire.</p>
-    <a href="/review" class="btn-primary" style="margin-top:28px;">Find out. <span style="font-size:18px;line-height:1;">→</span></a>
-  </div>
-</header>
+<header class="hero"><div class="hero-in">
+<div class="kick"><span data-t="fed"><span data-l="en">Medical plan · FEHB</span><span data-l="es">Plan médico · FEHB</span></span><span data-t="mil"><span data-l="en">Medical plan · TRICARE</span><span data-l="es">Plan médico · TRICARE</span></span></div>
+<h1><span data-l="en">Your health coverage when you retire</span><span data-l="es">Tu plan médico al jubilarte</span></h1>
+<p class="sub"><span data-l="en">What happens, what you do, and a few tips. One step at a time.</span><span data-l="es">Qué pasa, qué te toca hacer y algunos consejos. Un paso a la vez.</span></p>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- INTERACTIVE SECTION — to be built                              -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<section class="slot">
-  <div class="slot-box">
-    <p class="serif" style="font-size:clamp(22px,3vw,30px);font-weight:600;color:#181818;">Interactive FEHB section</p>
-    <p style="margin-top:10px;font-size:15px;line-height:1.7;color:#585858;">Coming soon.</p>
-  </div>
+<div class="toggles"><div class="seg" role="group" aria-label="Federal or military"><button type="button" data-set="track" data-v="fed"><span data-l="en">Federal</span><span data-l="es">Federal</span></button><button type="button" data-set="track" data-v="mil"><span data-l="en">Military</span><span data-l="es">Militar</span></button></div><div class="seg" role="group" aria-label="Language / Idioma"><button type="button" data-set="lang" data-v="en">EN</button><button type="button" data-set="lang" data-v="es">ES</button></div></div>
+</div></header>
+
+<main>
+<div class="path">
+<h2 class="phase"><b>1</b><span data-l="en">What happens</span><span data-l="es">Qué pasa</span></h2>
+<div class="step" data-t="fed"><div class="pic"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="16" y="16" width="88" height="86" rx="9" fill="#FAF7EF" stroke="#181818" stroke-width="3"/><path d="M16 25a9 9 0 0 1 9-9h70a9 9 0 0 1 9 9v13H16z" fill="#B59410" stroke="#181818" stroke-width="3"/><path fill="none" stroke="#181818" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M40 8v14M80 8v14"/><text x="60" y="86" text-anchor="middle" font-family="Gloock,Georgia,serif" font-size="50" fill="#181818">5</text></svg></div><div><span class="tag happens"><span data-l="en">What happens</span><span data-l="es">Qué pasa</span></span><h3><span data-l="en">The 5-year rule.</span><span data-l="es">La regla de los 5 años.</span></h3><p><span data-l="en">To keep FEHB, you need to be covered for the 5 years right before you retire (or since you first could enroll) and retire on an immediate pension.</span><span data-l="es">Para quedarte con FEHB tienes que estar cubierto los 5 años justo antes de jubilarte (o desde que pudiste inscribirte) y jubilarte con pensión inmediata.</span></p></div></div>
+<div class="step nopic" data-t="fed"><div><span class="tag happens"><span data-l="en">What happens</span><span data-l="es">Qué pasa</span></span><h3><span data-l="en">Be enrolled on your last day.</span><span data-l="es">Ten tu plan activo el último día.</span></h3><p><span data-l="en">You must be in an FEHB plan on the date you retire to keep it.</span><span data-l="es">Tienes que estar en un plan FEHB el día que te jubilas para poder seguir con él.</span></p></div></div>
+<div class="step nopic" data-t="fed"><div><span class="tag happens"><span data-l="en">What happens</span><span data-l="es">Qué pasa</span></span><h3><span data-l="en">A spouse&#x27;s plan can count.</span><span data-l="es">El plan de tu cónyuge puede contar.</span></h3><p><span data-l="en">Time covered under someone else&#x27;s FEHB, or under TRICARE, can count toward the 5 years if you have FEHB when you retire.</span><span data-l="es">El tiempo cubierto bajo el FEHB de otra persona, o bajo TRICARE, puede contar para los 5 años si tienes FEHB al jubilarte.</span></p></div></div>
+<div class="step nopic" data-t="mil"><div><span class="tag happens"><span data-l="en">What happens</span><span data-l="es">Qué pasa</span></span><h3><span data-l="en">Your coverage changes.</span><span data-l="es">Tu cubierta cambia.</span></h3><p><span data-l="en">Retiring takes you out of TRICARE Prime. You and your family need new ID cards.</span><span data-l="es">Al retirarte te sacan de TRICARE Prime. Tú y tu familia necesitan tarjetas de identificación nuevas.</span></p></div></div>
+<div class="step" data-t="mil"><div class="pic"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="16" y="16" width="88" height="86" rx="9" fill="#FAF7EF" stroke="#181818" stroke-width="3"/><path d="M16 25a9 9 0 0 1 9-9h70a9 9 0 0 1 9 9v13H16z" fill="#B59410" stroke="#181818" stroke-width="3"/><path fill="none" stroke="#181818" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M40 8v14M80 8v14"/><text x="60" y="86" text-anchor="middle" font-family="Gloock,Georgia,serif" font-size="44" fill="#181818">90</text></svg></div><div><span class="tag happens"><span data-l="en">What happens</span><span data-l="es">Qué pasa</span></span><h3><span data-l="en">You have 90 days.</span><span data-l="es">Tienes 90 días.</span></h3><p><span data-l="en">Enroll in Prime or Select within 90 days of your retirement date so you have no gap.</span><span data-l="es">Inscríbete en Prime o Select dentro de los 90 días después de tu fecha de retiro para no quedarte sin cubierta.</span></p></div></div>
+<div class="step nopic" data-t="mil"><div><span class="tag happens"><span data-l="en">What happens</span><span data-l="es">Qué pasa</span></span><h3><span data-l="en">Costs go up.</span><span data-l="es">Los costos suben.</span></h3><p><span data-l="en">Retirees may pay yearly enrollment fees plus copays. Hearing aids and chiropractic care stop being covered, and eye exams are covered only in Prime.</span><span data-l="es">Los retirados pueden pagar cuotas anuales de inscripción y copagos. Los audífonos y la quiropráctica ya no se cubren, y los exámenes de la vista solo se cubren en Prime.</span></p></div></div>
+<h2 class="phase"><b>2</b><span data-l="en">What you do</span><span data-l="es">Qué te toca hacer</span></h2>
+<div class="step nopic" data-t="fed"><div><span class="tag do"><span data-l="en">You do this</span><span data-l="es">Te toca a ti</span></span><h3><span data-l="en">Count your years now.</span><span data-l="es">Cuenta tus años ahora.</span></h3><p><span data-l="en">If you&#x27;re short of 5 years, enroll as soon as you can, before you set your date.</span><span data-l="es">Si te faltan años para llegar a 5, inscríbete lo antes posible, antes de escoger tu fecha.</span></p></div></div>
+<div class="step nopic" data-t="fed"><div><span class="tag do"><span data-l="en">You do this</span><span data-l="es">Te toca a ti</span></span><h3><span data-l="en">Don&#x27;t drop your plan.</span><span data-l="es">No canceles tu plan.</span></h3><p><span data-l="en">A break in coverage before you retire can cost you the right to keep FEHB.</span><span data-l="es">Si te quedas sin cubierta antes de jubilarte, puedes perder el derecho a seguir con FEHB.</span></p></div></div>
+<div class="step nopic" data-t="mil"><div><span class="tag do"><span data-l="en">You do this</span><span data-l="es">Te toca a ti</span></span><h3><span data-l="en">Book your separation exam.</span><span data-l="es">Haz tu examen de separación.</span></h3><p><span data-l="en">Schedule it 90 to 180 days before you retire or start terminal leave.</span><span data-l="es">Sácalo de 90 a 180 días antes de retirarte o de empezar tu licencia terminal.</span></p></div></div>
+<div class="step nopic" data-t="mil"><div><span class="tag do"><span data-l="en">You do this</span><span data-l="es">Te toca a ti</span></span><h3><span data-l="en">Update DEERS.</span><span data-l="es">Actualiza DEERS.</span></h3><p><span data-l="en">Update your address and details in milConnect, and get new ID cards for your family.</span><span data-l="es">Actualiza tu dirección y tus datos en milConnect, y saca tarjetas nuevas para tu familia.</span></p></div></div>
+<div class="step nopic" data-t="mil"><div><span class="tag do"><span data-l="en">You do this</span><span data-l="es">Te toca a ti</span></span><h3><span data-l="en">Missed the 90 days?</span><span data-l="es">¿Se te pasaron los 90 días?</span></h3><p><span data-l="en">You can still ask to enroll within 12 months. Fees go back to your retirement date, and claims wait until you&#x27;re enrolled.</span><span data-l="es">Todavía puedes pedir inscribirte dentro de 12 meses. Las cuotas cuentan desde tu fecha de retiro y las reclamaciones esperan hasta que estés inscrito.</span></p></div></div>
+<h2 class="phase"><b>3</b><span data-l="en">Good advice</span><span data-l="es">Buenos consejos</span></h2>
+<div class="step nopic" data-t="fed"><div><span class="tag tips"><span data-l="en">Tip</span><span data-l="es">Consejo</span></span><h3><span data-l="en">Plan for Medicare at 65.</span><span data-l="es">Planifica para Medicare a los 65.</span></h3><p><span data-l="en">Ask how your FEHB plan works with Medicare before you decide on Part B.</span><span data-l="es">Pregunta cómo funciona tu plan FEHB con Medicare antes de decidir sobre la Parte B.</span></p></div></div>
+<div class="step nopic" data-t="mil"><div><span class="tag tips"><span data-l="en">Tip</span><span data-l="es">Consejo</span></span><h3><span data-l="en">At 65, get Medicare Part B.</span><span data-l="es">A los 65, saca la Parte B de Medicare.</span></h3><p><span data-l="en">TRICARE For Life needs both Medicare Part A and Part B.</span><span data-l="es">TRICARE For Life requiere la Parte A y la Parte B de Medicare.</span></p></div></div>
+<div class="step nopic"><div><span class="tag tips"><span data-l="en">Tip</span><span data-l="es">Consejo</span></span><h3><span data-l="en">Look at dental and vision too.</span><span data-l="es">Mira también dental y visión.</span></h3><p><span data-t="fed"><span data-l="en">Your FEDVIP dental and vision plans keep going into retirement on their own.</span><span data-l="es">Tus planes dentales y de visión de FEDVIP siguen solos al jubilarte.</span></span><span data-t="mil"><span data-l="en">Buy dental through FEDVIP, and vision too if you&#x27;re in a TRICARE plan.</span><span data-l="es">Compra dental por FEDVIP, y visión también si estás en un plan de TRICARE.</span></span></p></div></div>
+</div>
+
+<div class="check"><div class="check-box"><h2><span data-l="en">Your checklist</span><span data-l="es">Tu lista</span></h2><label data-t="fed"><input type="checkbox"><span><span data-l="en">Count your years now.</span><span data-l="es">Cuenta tus años ahora.</span></span></label><label data-t="fed"><input type="checkbox"><span><span data-l="en">Don&#x27;t drop your plan.</span><span data-l="es">No canceles tu plan.</span></span></label><label data-t="mil"><input type="checkbox"><span><span data-l="en">Book your separation exam.</span><span data-l="es">Haz tu examen de separación.</span></span></label><label data-t="mil"><input type="checkbox"><span><span data-l="en">Update DEERS.</span><span data-l="es">Actualiza DEERS.</span></span></label><label data-t="mil"><input type="checkbox"><span><span data-l="en">Missed the 90 days?</span><span data-l="es">¿Se te pasaron los 90 días?</span></span></label></div></div>
+
+<section class="cta">
+<h2><span data-l="en">Find out more</span><span data-l="es">Conoce más</span></h2>
+<p><span data-l="en">Every situation is different. Let&#x27;s look at yours.</span><span data-l="es">Cada caso es distinto. Veamos el tuyo.</span></p>
+<a class="btn" href="/review"><span data-l="en">Find out more</span><span data-l="es">Conoce más</span> →</a>
 </section>
+</main>
 
-<footer class="foot">
-  <div style="max-width:1100px;margin:0 auto;">
-    <p>Padua Co LLC is a private company — <strong style="color:rgba(255,255,255,.8);font-weight:600;">not a government agency</strong> — and is not affiliated with, endorsed by, or acting on behalf of the U.S. Office of Personnel Management, the Thrift Savings Plan, or any other federal agency. Nothing on this page is a benefit determination or individualized advice. For official FEHB rules, check with your employing agency or the official program source (<a href="https://www.opm.gov" target="_blank" rel="noopener">opm.gov</a>).</p>
-    <p style="margin-top:16px;"><a href="/disclaimer">Disclosures, Privacy &amp; Terms</a> · <a href="/">Back to home</a> &middot; <a href="mailto:paduaco@outlook.com">paduaco@outlook.com</a></p>
-    <p style="margin-top:16px;">© 2011 Padua Co · All rights reserved</p>
-  </div>
-</footer>
-
+<footer class="foot"><div style="max-width:1100px;margin:0 auto">
+<p><span data-l="en">Padua Co LLC is a private company, <strong style="color:rgba(255,255,255,.85);font-weight:400">not a government agency</strong>, and is not affiliated with, endorsed by, or acting on behalf of OPM, the Thrift Savings Plan, the Department of Defense, the VA or any other federal agency. Nothing on this page is a benefit determination or individualized advice.</span><span data-l="es">Padua Co LLC es una compañía privada, <strong style="color:rgba(255,255,255,.85);font-weight:400">no una agencia del gobierno</strong>, y no está afiliada, respaldada ni actúa en nombre de OPM, el Thrift Savings Plan, el Departamento de Defensa, el VA ni ninguna otra agencia federal. Nada en esta página es una determinación de beneficios ni un consejo individual.</span></p>
+<p style="margin-top:12px"><span data-l="en">Official sources:</span><span data-l="es">Fuentes oficiales:</span> <a href="https://www.opm.gov/healthcare-insurance/life-events/retirement/im-thinking-about-retiring/" target="_blank" rel="noopener">OPM health insurance</a> · <a href="https://tricare.mil/LifeEvents/Retiring" target="_blank" rel="noopener">TRICARE: Retiring</a></p>
+<p style="margin-top:16px"><a href="/disclaimer">Disclosures, Privacy &amp; Terms</a> · <a href="/">Back to home</a> · <a href="mailto:paduaco@outlook.com">paduaco@outlook.com</a></p>
+<p style="margin-top:16px">© 2011 Padua Co · All rights reserved</p>
+</div></footer>
+<script>
+(function(){var r=document.documentElement,fixed=r.hasAttribute('data-fixed-track');
+function set(k,v){if(k==='track'&&fixed)return;r.setAttribute('data-'+k,v);if(k==='lang')r.lang=v;try{localStorage.setItem('pd-'+k,v)}catch(e){}
+document.querySelectorAll('[data-set='+k+']').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-set]');if(b)set(b.dataset.set,b.dataset.v)});
+var l=(navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en',t='fed';
+try{l=localStorage.getItem('pd-lang')||l;t=localStorage.getItem('pd-track')||t}catch(e){}
+set('lang',l);set('track',t)})();
+</script>
 </body>
 </html>
