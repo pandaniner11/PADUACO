@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/(review|fers|disclaimer|fehb|fegli|tsp|fsafeds|fedvip)",
+      "source": "/(review|fers|disclaimer|fehb|fegli|tsp|fedvip)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -75,6 +75,11 @@
     {
       "source": "/dental-vision",
       "destination": "/fedvip",
+      "permanent": true
+    },
+    {
+      "source": "/fsafeds",
+      "destination": "/",
       "permanent": true
     }
   ]
