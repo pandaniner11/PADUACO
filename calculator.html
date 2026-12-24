@@ -93,6 +93,10 @@ a{color:inherit}
 .optc td small{display:block;font-size:13px;color:var(--g2)}
 .optc tr.tot td{border-top:2px solid var(--ink)}
 .optc .note{font-size:14px;color:var(--g2);margin-top:6px}
+.mail{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mailbtn{border:0;cursor:pointer;font:17px var(--f);padding:12px 22px}
+.mailbtn:disabled{opacity:.6;cursor:default}
+.mailmsg{font-size:15px;color:var(--g1)}
 .result{margin-top:22px}
 .type{background:var(--ink);color:#fff;border-radius:12px;padding:20px 22px}
 .type .kick{font-size:12px}
@@ -487,8 +491,19 @@ function render(panel,mode){
     h+='<tr class="tot"><td>'+L('Total','Total')+'</td><td>'+money(tot)+'</td><td>'+money(tot*12)+'</td></tr></tbody></table></div>';
   });
   if(r.opts)h+=optionsHTML(mode,v);
+  h+='<div class="mail" hidden><button type="button" class="btn mailbtn">'+L('Email me these results','Envíame estos resultados')+'</button><span class="mailmsg"></span></div>';
   if(r.how.length)h+='<details class="how"><summary>'+L('How we figured this','Cómo lo calculamos')+'</summary><ul>'+r.how.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></details>';
   out.innerHTML=h;
+  var mb=out.querySelector('.mail');
+  if(mb&&window.pdHS&&window.pdHS.on()){mb.hidden=false;
+    mb.querySelector('button').addEventListener('click',function(){
+      var b=this,msg=mb.querySelector('.mailmsg');b.disabled=true;
+      var c=out.cloneNode(true);c.querySelectorAll('.mail,details').forEach(function(x){x.remove();});
+      var tmp=document.createElement('div');tmp.style.cssText='position:absolute;left:-9999px;top:0;width:700px';tmp.appendChild(c);document.body.appendChild(tmp);
+      var tab=document.querySelector('[role=tab][aria-selected=true]');
+      var text=(tab?tab.innerText.split('\n')[0]+'\n\n':'')+c.innerText.replace(/\n{3,}/g,'\n\n').trim();tmp.remove();
+      window.pdHS.send(text).then(function(ok){msg.innerHTML=ok?L('Sent. Check your email in a few minutes.','Enviado. Revisa tu email en unos minutos.'):L('We could not send it right now.','No pudimos enviarlo ahora.');if(!ok)b.disabled=false;try{gtag('event','calculator_results_emailed')}catch(e){}});
+    });}
 }
 
 ['fers','leo'].forEach(function(mode){
@@ -507,21 +522,26 @@ if(location.hash==='#leo')pick(document.getElementById('tab-leo'));
 })();
 // ---------- Contact gate (sends to HubSpot, same form as the review page step 1) ----------
 (function(){
-var HUBSPOT={portalId:"51313709",contactFormId:"eee239f9-fa2e-42c5-aba2-a7998124715b"}; // "Funnel - Step 1 Contact"
+var HUBSPOT={portalId:"51313709",contactFormId:"eee239f9-fa2e-42c5-aba2-a7998124715b", // "Funnel - Step 1 Contact"
+  resultsFormId:"", // "Calculator results" form: paste its form ID here to turn on the Email me my results button
+  resultsField:"calculator_results"}; // internal name of the multi-line contact property
 var HS_OPTIONAL=['consent_to_contact','consent_text'];
 var g=document.getElementById('gate'),calcs=document.getElementById('calcs');
 function open(){g.hidden=true;calcs.hidden=false;}
 try{if(sessionStorage.getItem('pd-contact'))open();}catch(e){}
-function hsSubmit(fields,allowPrune){
+function hsSubmit(fields,allowPrune,formId){
   var hutk=(document.cookie.match(/hubspotutk=([^;]+)/)||[])[1];
   var ctx={pageUri:location.href,pageName:document.title};if(hutk)ctx.hutk=hutk;
-  return fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+HUBSPOT.portalId+'/'+HUBSPOT.contactFormId,{
+  return fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+HUBSPOT.portalId+'/'+(formId||HUBSPOT.contactFormId),{
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({fields:Object.keys(fields).map(function(k){return {objectTypeId:'0-1',name:k,value:String(fields[k])};}),context:ctx})
   }).then(function(r){if(r.ok)return;return r.text().then(function(t){
-    if(allowPrune!==false&&r.status===400&&/FIELD_NOT_IN_FORM_DEFINITION/.test(t)){var p={};Object.keys(fields).forEach(function(k){if(HS_OPTIONAL.indexOf(k)<0)p[k]=fields[k];});return hsSubmit(p,false);}
+    if(allowPrune!==false&&r.status===400&&/FIELD_NOT_IN_FORM_DEFINITION/.test(t)){var p={};Object.keys(fields).forEach(function(k){if(HS_OPTIONAL.indexOf(k)<0)p[k]=fields[k];});return hsSubmit(p,false,formId);}
     console.error('HubSpot error',r.status,t);});}).catch(function(e){console.error('HubSpot network error',e);});
 }
+window.pdHS={on:function(){var c=null;try{c=JSON.parse(sessionStorage.getItem('pd-contact')||'null')}catch(e){}return !!(HUBSPOT.resultsFormId&&c&&c.email);},
+  send:function(text){var c=null;try{c=JSON.parse(sessionStorage.getItem('pd-contact')||'null')}catch(e){}if(!c||!HUBSPOT.resultsFormId)return Promise.resolve(false);
+    var f={email:c.email,firstname:c.firstname};f[HUBSPOT.resultsField]=text;return hsSubmit(f,false,HUBSPOT.resultsFormId).then(function(){return true;});}};
 function val(n){return (g.elements[n].value||'').trim();}
 function mark(n,ok){var w=g.elements[n].closest('.fld,.cfld');w.classList.toggle('bad',!ok);return ok;}
 g.addEventListener('input',function(e){var b=e.target.closest('.bad');if(b)b.classList.remove('bad');});
