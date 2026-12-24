@@ -29,7 +29,16 @@
       ]
     },
     {
-      "source": "/(review|calculator|fers|disclaimer|fehb|fegli|tsp|fsafeds|fedvip)",
+      "source": "/assets/retirement-checklist(.*).pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(review|calculator|checklist|fers|disclaimer|fehb|fegli|tsp|fsafeds|fedvip)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -76,6 +85,11 @@
       "source": "/dental-vision",
       "destination": "/fedvip",
       "permanent": true
+    },
+    {
+      "source": "/assets/retirement-checklist.pdf",
+      "destination": "/assets/retirement-checklist-2027.pdf",
+      "permanent": false
     }
   ]
 }
