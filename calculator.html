@@ -81,6 +81,18 @@ a{color:inherit}
 .consent strong{font-weight:400;color:var(--ink)}
 .consent a{color:var(--gold-d)}
 .gate .go{margin-top:18px;border:0;cursor:pointer;font:18px var(--f);padding:14px 28px}
+.opts-out{margin-top:22px}
+.opts-out h3{font-weight:400;font-size:clamp(24px,3.6vw,30px)}
+.opts-out>p{font-size:16px;color:var(--g1);line-height:1.55;margin:4px 0 4px}
+.optc{background:#fff;border:1.5px solid var(--ink);border-left:5px solid var(--gold);border-radius:12px;margin-top:12px;padding:14px 18px}
+.optc h4{font-weight:400;font-size:19px;line-height:1.25}
+.optc .when{font-size:15px;color:var(--gold-d);margin-top:4px}
+.optc table{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+.optc td{padding:7px 0;border-top:1px solid var(--line);text-align:right;white-space:nowrap;padding-left:10px}
+.optc td:first-child{text-align:left;white-space:normal;padding-left:0}
+.optc td small{display:block;font-size:13px;color:var(--g2)}
+.optc tr.tot td{border-top:2px solid var(--ink)}
+.optc .note{font-size:14px;color:var(--g2);margin-top:6px}
 .result{margin-top:22px}
 .type{background:var(--ink);color:#fff;border-radius:12px;padding:20px 22px}
 .type .kick{font-size:12px}
@@ -264,6 +276,7 @@ function calc(mode,v){
       if(sup>0)res.how.push(L('Supplement: '+money(ss62)+' × '+Math.min(40,Math.round(sY))+' years ÷ 40.','Suplemento: '+money(ss62)+' × '+Math.min(40,Math.round(sY))+' años ÷ 40.'));
       return res;
     }
+    res.opts=true;
     res.extra=L('You don’t meet the law enforcement rule yet (age 50 with 20 years, or any age with 25), so we used the regular FERS rules below.','Todavía no cumples la regla de policía federal (50 años con 20 de servicio, o cualquier edad con 25), así que usamos las reglas regulares de FERS.');
   }
 
@@ -304,6 +317,7 @@ function calc(mode,v){
     var under=(sY>=20&&start>=A60)?0:Math.max(0,A62-start), red=under*(5/12)/100;
     var base=regularYearly(h,sY,start)/12;
     var mp=base*(1-red)*surv;
+    res.opts=true;
     res.type=L('Minimum retirement age + 10 years','Edad mínima de retiro + 10 años');
     res.desc=L('You are at your minimum retirement age ('+ageTextPlain(mra,'en')+') with 10 to 29 years. If your pension starts before 62, it drops 5% for each year you are under 62. There is no FERS supplement with this type.','Estás en tu edad mínima de retiro ('+ageTextPlain(mra,'es')+') con 10 a 29 años. Si tu pensión empieza antes de los 62, baja 5% por cada año antes de los 62. Este tipo no tiene suplemento FERS.');
     var s62=L('From age 62 on','Desde los 62 en adelante');
@@ -321,6 +335,7 @@ function calc(mode,v){
     // Deferred: leaves before immediate eligibility; pension starts later.
     var ds=sY>=30?Math.max(mra,ageM):(sY>=20?A60:A62);
     var dp=regularYearly(h,sY,ds)/12*surv;
+    res.opts=true;
     res.type=L('Deferred retirement','Retiro diferido');
     res.desc=L('You would leave before you can retire right away. With 5 years or more you keep a pension that starts later: at 62, at 60 with 20 years, or at your minimum retirement age with 30 years. There is no FERS supplement.','Te irías antes de poder retirarte de inmediato. Con 5 años o más conservas una pensión que empieza más tarde: a los 62, a los 60 con 20 años o a tu edad mínima de retiro con 30 años. No hay suplemento FERS.');
     if(ds>ageM)addPhase(L('From leaving until age ','Desde que te vas hasta los ')+ageText(ds),lines(0,0,0));
@@ -330,11 +345,69 @@ function calc(mode,v){
     howRegular(res,h,sY,ds,ss62,false);
     return res;
   }
+  res.opts=true;
   res.type=L('No FERS pension yet','Todavía no hay pensión FERS');
   res.desc=L('A FERS pension needs at least 5 years of creditable service. With less, you can ask for a refund of your retirement contributions.','La pensión FERS requiere por lo menos 5 años de servicio acreditable. Con menos, puedes pedir el reembolso de tus aportaciones al retiro.');
   addPhase(L('From leaving','Desde que te vas'),lines(0,0,0));
   if(ageM<A62)addPhase(from62,lines(0,0,ss62));
   return res;
+}
+
+// ---------- Options when the visitor doesn't qualify for a full, unreduced pension on their date ----------
+function whenText(v,m){var t=v.by*12+v.bm+m,mo=t%12,y=Math.floor(t/12);return L('age ','edad ')+ageText(m)+' ('+L(MONTHS_EN[mo]+' '+y,MONTHS_ES[mo]+' '+y)+')';}
+function firstAge(v,test){for(var m=v.ageM;m<=80*12;m++){var s=v.sM+(m-v.ageM);if(test(m,s))return {m:m,s:s};}return null;}
+function options(mode,v){
+  var o=[],A=v.ageM,S=v.sM,h=v.h,mra=v.mra,ss=v.ss62||0;
+  var surv=v.surv===2?0.9:(v.surv===1?0.95:1);
+  function reg(sM,start,red){return regularYearly(h,sM/12,start)/12*(1-(red||0))*surv;}
+  function redAt(start,sM){return (sM>=240&&start>=A60)?0:Math.max(0,A62-start)*(5/12)/100;}
+  var leoOk=function(m,s){return (m>=A50&&s>=240)||s>=300;};
+  if(mode==='leo'){
+    var x=firstAge(v,leoOk);
+    if(x)o.push({t:L('Keep working in your covered position until you qualify','Sigue trabajando en tu puesto cubierto hasta que cualifiques'),at:x.m,p:leoYearly(h,x.s/12)/12*surv,sup:x.m<A62?supplementMonthly(ss,x.s/12):0,note:L('Law enforcement formula, no age reduction.','Fórmula de policía federal, sin reducción por edad.')+(x.m>57*12?L(' Law enforcement officers usually must retire at 57, or at 20 years of service if that comes later, so check this with your agency.',' Los policías federales por lo general deben retirarse a los 57, o al cumplir 20 años de servicio si eso es después, así que confírmalo con tu agencia.'):'')});
+  }
+  var full=function(m,s){return (m>=A62&&s>=60)||(m>=A60&&s>=240)||(m>=mra&&s>=360);};
+  var xf=firstAge(v,full);
+  if(mode==='fers'&&xf&&xf.m>A)o.push({t:L('Keep working until you qualify for a full pension','Sigue trabajando hasta que cualifiques para una pensión completa'),at:xf.m,p:reg(xf.s,xf.m),sup:xf.m<A62?supplementMonthly(ss,xf.s/12):0,note:L('No age reduction.','Sin reducción por edad.')});
+  if(mode==='fers'){
+    var xr=firstAge(v,function(m,s){return m>=mra&&s>=120;});
+    if(xr&&xr.m>A&&(!xf||xr.m<xf.m)){var r1=redAt(xr.m,xr.s);o.push({t:L('Keep working until your minimum retirement age','Sigue trabajando hasta tu edad mínima de retiro'),at:xr.m,p:reg(xr.s,xr.m,r1),sup:0,note:L('Reduced '+(r1*100).toFixed(1)+'% because it starts before 62. No supplement.','Reducida '+(r1*100).toFixed(1)+'% porque empieza antes de los 62. Sin suplemento.')});}
+  }
+  if(A>=mra&&S>=120&&!full(A,S)){
+    var r0=redAt(A,S);
+    o.push({t:L('Retire on your date and start your pension right away','Retírate en tu fecha y empieza tu pensión de inmediato'),at:A,p:reg(S,A,r0),sup:0,note:L('Reduced '+(r0*100).toFixed(1)+'%. No supplement.','Reducida '+(r0*100).toFixed(1)+'%. Sin suplemento.')});
+    if(S>=240&&A<A60)o.push({t:L('Retire on your date and start your pension at 60','Retírate en tu fecha y empieza tu pensión a los 60'),at:A60,p:reg(S,A60),sup:0,note:L('No reduction. Nothing from FERS until then.','Sin reducción. Nada de FERS hasta entonces.')});
+    o.push({t:L('Retire on your date and start your pension at 62','Retírate en tu fecha y empieza tu pensión a los 62'),at:A62,p:reg(S,A62),sup:0,note:L('No reduction. Nothing from FERS until then.','Sin reducción. Nada de FERS hasta entonces.')});
+  }
+  if(A<mra&&S>=60){
+    if(S>=360)o.push({t:L('Leave on your date, pension at your minimum retirement age','Vete en tu fecha, pensión a tu edad mínima de retiro'),at:mra,p:reg(S,mra),sup:0,note:L('Deferred, no reduction. No supplement.','Diferida, sin reducción. Sin suplemento.')});
+    else{
+      if(S>=120)o.push({t:L('Leave on your date, pension at your minimum retirement age','Vete en tu fecha, pensión a tu edad mínima de retiro'),at:mra,p:reg(S,mra,redAt(mra,S)),sup:0,note:L('Deferred, reduced '+(redAt(mra,S)*100).toFixed(1)+'%.','Diferida, reducida '+(redAt(mra,S)*100).toFixed(1)+'%.')});
+      if(S>=240)o.push({t:L('Leave on your date, pension at 60','Vete en tu fecha, pensión a los 60'),at:A60,p:reg(S,A60),sup:0,note:L('Deferred, no reduction.','Diferida, sin reducción.')});
+      o.push({t:L('Leave on your date, pension at 62','Vete en tu fecha, pensión a los 62'),at:A62,p:reg(S,A62),sup:0,note:L('Deferred, no reduction.','Diferida, sin reducción.')});
+    }
+  }
+  if(mode==='fers'){
+    var eo=function(m,s){return (m>=A50&&s>=240)||s>=300;};
+    var xe=firstAge(v,eo);
+    if(xe&&(!xf||xe.m<xf.m)){var supAt=Math.max(xe.m,mra);o.push({t:L('If your agency offers an early-out (VERA)','Si tu agencia ofrece un retiro temprano (VERA)'),at:xe.m,p:reg(xe.s,xe.m),sup:supAt<A62?supplementMonthly(ss,xe.s/12):0,supAt:supAt,note:L('Only with an agency offer. No age reduction.','Solo con una oferta de tu agencia. Sin reducción por edad.')});}
+  }
+  if(S<60&&!o.length)o.push({t:L('Keep working until you have 5 years','Sigue trabajando hasta tener 5 años'),at:(firstAge(v,function(m,s){return s>=60;})||{m:A}).m,p:0,sup:0,note:L('With less than 5 years you can only ask for a refund of your contributions.','Con menos de 5 años solo puedes pedir el reembolso de tus aportaciones.')});
+  o.sort(function(a,b){return a.at-b.at;});
+  return o;
+}
+function optionsHTML(mode,v){
+  var o=options(mode,v);if(!o.length)return '';
+  var ss=v.ss62||0;
+  var h='<div class="opts-out"><h3>'+L('Your options','Tus opciones')+'</h3><p>'+L('You don’t meet the minimum for a full pension on this date. These are your options and what each one would pay.','No cumples el mínimo para una pensión completa en esta fecha. Estas son tus opciones y lo que pagaría cada una.')+'</p>';
+  o.forEach(function(x){
+    h+='<div class="optc"><h4>'+x.t+'</h4><p class="when">'+L('Starts at ','Empieza a la ')+whenText(v,x.at)+'</p><table><tbody>'
+      +'<tr><td>'+L('FERS pension','Pensión FERS')+'</td><td>'+money(x.p)+L('/mo','/mes')+'</td><td>'+money(x.p*12)+L('/yr','/año')+'</td></tr>';
+    if(x.sup>0)h+='<tr><td>'+L('FERS supplement','Suplemento FERS')+'<small>'+(x.supAt&&x.supAt>x.at?L('from age ','desde los ')+ageText(x.supAt)+' ':'')+L('until 62','hasta los 62')+'</small></td><td>'+money(x.sup)+L('/mo','/mes')+'</td><td>'+money(x.sup*12)+L('/yr','/año')+'</td></tr>';
+    if(ss>0)h+='<tr class="tot"><td>'+L('From 62, with Social Security','Desde los 62, con Seguro Social')+'</td><td>'+money(x.p+ss)+L('/mo','/mes')+'</td><td>'+money((x.p+ss)*12)+L('/yr','/año')+'</td></tr>';
+    h+='</tbody></table><p class="note">'+x.note+'</p></div>';
+  });
+  return h+'</div>';
 }
 function ageTextPlain(m,l){var y=Math.floor(m/12),mo=m%12;if(!mo)return String(y);return l==='es'?y+' y '+mo+' meses':y+' and '+mo+' months';}
 function howRegular(res,h,sY,startM,ss62,sup){
@@ -386,7 +459,7 @@ function read(form){
   if(bm===''||rm===''||!(by>1900)||!(ry>1900)||!(sy>=0)||!(h>0))return null;
   var ageM=(ry*12+Number(rm))-(by*12+Number(bm));
   if(ageM<18*12||ageM>90*12)return {bad:true};
-  return {ageM:ageM,sM:Math.round(sy*12+Math.min(11,Math.max(0,sm))),h:h,mra:mraMonths(by),leave:leave,
+  return {by:by,bm:Number(bm),ageM:ageM,sM:Math.round(sy*12+Math.min(11,Math.max(0,sm))),h:h,mra:mraMonths(by),leave:leave,
     ss62:num(e.ss.value)||0,ssdi:num(e.ssdi.value)||0,surv:Number(e.surv.value),tspBal:num(e.tb.value)||0,tspRate:Number(e.tr.value),post:e.post.value};
 }
 
@@ -413,6 +486,7 @@ function render(panel,mode){
     ph.lines.forEach(function(li){tot+=li[1];h+='<tr><td>'+li[0]+'</td><td>'+money(li[1])+'</td><td>'+money(li[1]*12)+'</td></tr>';});
     h+='<tr class="tot"><td>'+L('Total','Total')+'</td><td>'+money(tot)+'</td><td>'+money(tot*12)+'</td></tr></tbody></table></div>';
   });
+  if(r.opts)h+=optionsHTML(mode,v);
   if(r.how.length)h+='<details class="how"><summary>'+L('How we figured this','Cómo lo calculamos')+'</summary><ul>'+r.how.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></details>';
   out.innerHTML=h;
 }
