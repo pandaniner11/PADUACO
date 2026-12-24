@@ -272,7 +272,7 @@ const hsDate = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
 /* Fields HubSpot may not know yet. If the form definition lacks them the
    whole submission is rejected, so on that specific error we drop them and
    resend rather than lose the lead. */
-const HS_OPTIONAL = ['consent_to_contact','consent_text'];
+const HS_OPTIONAL = ['consent_to_contact','consent_text','padua_lead_source'];
 
 function hsSubmit(formId, fields, allowPrune = true){
   if (!HUBSPOT.portalId || !formId){ console.warn('HubSpot not configured', fields); return Promise.resolve(); }
@@ -299,6 +299,20 @@ function hsSubmit(formId, fields, allowPrune = true){
     });
   }).catch(e => console.error('HubSpot network error', e));
 }
+
+/* Where this lead came from, for the padua_lead_source contact property:
+   the calculator, the free checklist link on the home page, the main page, or another page. */
+function leadSource(){
+  if (new URLSearchParams(location.search).has('checklist')) return 'Free checklist';
+  let s = null; try { s = sessionStorage.getItem('pd-src'); } catch(e) {}
+  if (location.hash === '#step-2' || s === 'Calculator') return 'Calculator';
+  try {
+    const r = document.referrer ? new URL(document.referrer) : null;
+    if (r && r.host === location.host) return (r.pathname === '/' || r.pathname === '/index.html') ? 'Main page' : 'Other page: ' + r.pathname;
+  } catch(e) {}
+  return 'Direct or other site';
+}
+const LEAD_SOURCE = leadSource();
 
 /* The exact wording shown beside the checkbox, so the record reflects what
    was actually agreed to rather than a copy that can drift out of date. */
@@ -352,7 +366,8 @@ f.addEventListener('submit', async e => {
       firstname: val('firstname'), lastname: val('lastname'),
       phone: val('phone'), email: val('email'),
       consent_to_contact: $('consent').checked,
-      consent_text: consentWording()
+      consent_text: consentWording(),
+      padua_lead_source: LEAD_SOURCE
     };
     hsSubmit(HUBSPOT.contactFormId, contact);
     contactSent = true;
@@ -370,7 +385,8 @@ f.addEventListener('submit', async e => {
       desired_retirement_date: val('retire_date'),
       tsp_savings: f.querySelector('[name=savings]:checked').parentElement.textContent.trim(),
       funnel_location: loc,
-      reference_number: ref
+      reference_number: ref,
+      padua_lead_source: LEAD_SOURCE
     });
     gtag('event', 'funnel_completed');
     document.getElementById('refOut').textContent = ref;

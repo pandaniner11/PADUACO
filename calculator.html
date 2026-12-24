@@ -525,7 +525,7 @@ if(location.hash==='#leo')pick(document.getElementById('tab-leo'));
 var HUBSPOT={portalId:"51313709",contactFormId:"eee239f9-fa2e-42c5-aba2-a7998124715b", // "Funnel - Step 1 Contact"
   resultsFormId:"", // "Calculator results" form: paste its form ID here to turn on the Email me my results button
   resultsField:"calculator_results"}; // internal name of the multi-line contact property
-var HS_OPTIONAL=['consent_to_contact','consent_text'];
+var HS_OPTIONAL=['consent_to_contact','consent_text','padua_lead_source'];
 var g=document.getElementById('gate'),calcs=document.getElementById('calcs');
 function open(){g.hidden=true;calcs.hidden=false;}
 try{if(sessionStorage.getItem('pd-contact'))open();}catch(e){}
@@ -541,7 +541,7 @@ function hsSubmit(fields,allowPrune,formId){
 }
 window.pdHS={on:function(){var c=null;try{c=JSON.parse(sessionStorage.getItem('pd-contact')||'null')}catch(e){}return !!(HUBSPOT.resultsFormId&&c&&c.email);},
   send:function(text){var c=null;try{c=JSON.parse(sessionStorage.getItem('pd-contact')||'null')}catch(e){}if(!c||!HUBSPOT.resultsFormId)return Promise.resolve(false);
-    var f={email:c.email,firstname:c.firstname};f[HUBSPOT.resultsField]=text;return hsSubmit(f,false,HUBSPOT.resultsFormId).then(function(){return true;});}};
+    var f={email:c.email,firstname:c.firstname,padua_lead_source:'Calculator'};f[HUBSPOT.resultsField]=text;return hsSubmit(f,true,HUBSPOT.resultsFormId).then(function(){return true;});}};
 function val(n){return (g.elements[n].value||'').trim();}
 function mark(n,ok){var w=g.elements[n].closest('.fld,.cfld');w.classList.toggle('bad',!ok);return ok;}
 g.addEventListener('input',function(e){var b=e.target.closest('.bad');if(b)b.classList.remove('bad');});
@@ -552,8 +552,9 @@ g.addEventListener('submit',function(e){
   if(!ok)return;
   var lang=document.documentElement.getAttribute('data-lang')||'en';
   var ct=g.querySelector('.ctext [data-l='+lang+']');
-  var c={firstname:val('firstname'),lastname:val('lastname'),phone:val('phone'),email:val('email'),consent_to_contact:true,consent_text:ct?ct.innerText.replace(/\s+/g,' ').trim():''};
+  var c={firstname:val('firstname'),lastname:val('lastname'),phone:val('phone'),email:val('email'),consent_to_contact:true,consent_text:ct?ct.innerText.replace(/\s+/g,' ').trim():'',padua_lead_source:'Calculator'};
   hsSubmit(c);
+  try{sessionStorage.setItem('pd-src','Calculator');}catch(e){}
   try{sessionStorage.setItem('pd-contact',JSON.stringify({firstname:c.firstname,lastname:c.lastname,phone:c.phone,email:c.email}));}catch(e){}
   try{gtag('event','calculator_contact_submitted');}catch(e){}
   open();window.scrollTo({top:g.parentNode.offsetTop-10,behavior:'smooth'});
