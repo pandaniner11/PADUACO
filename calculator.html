@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-track="fed" data-fixed-track>
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TKV22ZMCNZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TKV22ZMCNZ');</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Federal retirement calculator: FERS, law enforcement and Social Security — Padua Co</title>
+<meta name="description" content="Free estimate of your FERS pension, FERS supplement, Social Security and TSP income, with a separate calculator for law enforcement. In English or Spanish. Padua Co LLC is a private company, not a government agency.">
+<link rel="canonical" href="https://www.paduaco.com/calculator">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#181818;--gold:#B59410;--gold-d:#8E7410;--cream:#FAF7EF;--g1:#585858;--g2:#6B6B6B;--g3:#9A9A9A;--line:#E2DCCB;--f:'Gloock',Georgia,'Times New Roman',serif}
+html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!important}
+body{font-family:var(--f);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit}
+[hidden]{display:none!important}
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,5vw,48px);background:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);font-size:15px;letter-spacing:.02em;padding:10px 22px;border-radius:6px;text-decoration:none;transition:background .2s}
+.btn:hover,.btn:focus-visible{background:var(--gold-d)}
+.bar{background:var(--ink);border-top:1px solid rgba(181,148,16,.25);border-bottom:1px solid rgba(181,148,16,.25)}
+.bar div{max-width:1100px;margin:0 auto;display:flex;justify-content:center;gap:clamp(18px,4vw,52px);height:48px;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.bar div::-webkit-scrollbar{display:none}
+.bar a{flex:none;line-height:48px;color:rgba(255,255,255,.82);font-size:15px;text-decoration:none;white-space:nowrap}
+.bar a:hover,.bar a:focus-visible{color:#fff}
+@media(max-width:768px){.bar div{justify-content:flex-start;gap:26px}}
+.hero{background:var(--ink);color:#fff;padding:clamp(44px,7vh,72px) 24px 40px}
+.hero-in{max-width:820px;margin:0 auto}
+.kick{color:var(--gold);font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font-weight:400;font-size:clamp(34px,5.5vw,58px);line-height:1.06;letter-spacing:-.01em;margin:12px 0}
+.sub{color:rgba(255,255,255,.72);font-size:17px;line-height:1.6;margin-bottom:24px}
+.toggles{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:inline-flex;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:3px;gap:2px}
+.seg button{font:15px var(--f);border:0;background:none;color:#fff;padding:9px 18px;border-radius:999px;cursor:pointer;opacity:.75;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--ink);opacity:1}
+.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+.wrap{max-width:820px;margin:0 auto;padding:32px 24px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:6px}
+.tabs button{font:17px var(--f);border:0;background:none;color:var(--ink);padding:12px 10px;border-radius:8px;cursor:pointer;line-height:1.25;min-height:52px}
+.tabs button small{display:block;font-size:13px;color:var(--g2);margin-top:2px}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.tabs button[aria-selected=true] small{color:var(--gold)}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.intro{font-size:17px;line-height:1.55;color:#333;margin:18px 2px 0}
+
+.card{background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:22px;margin-top:18px}
+.card h2{font-weight:400;font-size:24px;margin-bottom:4px}
+.card .hint{font-size:15px;color:var(--g2);line-height:1.5;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.fld label,.fld .lab{display:block;font-size:15px;color:var(--g1);margin-bottom:6px}
+.fld input,.fld select{width:100%;font:18px var(--f);color:var(--ink);background:var(--cream);border:1.5px solid #CFC7B2;border-radius:8px;padding:11px 12px;min-height:48px;appearance:none;-webkit-appearance:none}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.fld input:focus,.fld select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.money{position:relative}
+.money span.pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--g2);font-size:18px;pointer-events:none}
+.money input{padding-left:26px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #CFC7B2;border-radius:10px;padding:12px 14px;cursor:pointer;font-size:17px;line-height:1.35;background:var(--cream)}
+.opt input{width:20px;height:20px;accent-color:var(--gold);margin-top:2px;flex:none}
+.opt small{display:block;color:var(--g2);font-size:14px;margin-top:2px}
+.opt:has(input:checked){border-color:var(--ink);background:#fff}
+.fld a{color:var(--gold-d)}
+
+.gate .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+@media(max-width:560px){.gate .row2{grid-template-columns:1fr}}
+.gate .fld{margin-top:12px}
+.gate .msg{display:none;color:#A23B1E;font-size:14px;font-style:normal;margin-top:4px}
+.gate .bad .msg{display:block}
+.gate .bad input{border-color:#A23B1E}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55;color:#444;margin-top:16px;cursor:pointer}
+.consent input{width:20px;height:20px;accent-color:var(--gold);margin-top:2px;flex:none}
+.consent strong{font-weight:400;color:var(--ink)}
+.consent a{color:var(--gold-d)}
+.gate .go{margin-top:18px;border:0;cursor:pointer;font:18px var(--f);padding:14px 28px}
+.result{margin-top:22px}
+.type{background:var(--ink);color:#fff;border-radius:12px;padding:20px 22px}
+.type .kick{font-size:12px}
+.type h3{font-weight:400;font-size:clamp(24px,3.6vw,30px);line-height:1.15;margin:8px 0 6px}
+.type p{color:rgba(255,255,255,.75);font-size:16px;line-height:1.55}
+.empty{background:#fff;border:1.5px dashed #CFC7B2;border-radius:12px;padding:22px;font-size:17px;color:var(--g1);text-align:center}
+.phase{background:#fff;border:1.5px solid var(--ink);border-radius:12px;margin-top:14px;overflow:hidden}
+.phase h4{font-weight:400;font-size:19px;padding:14px 18px;border-bottom:1px solid var(--line);background:#FDFBF6}
+.phase table{width:100%;border-collapse:collapse;font-size:17px}
+.phase th{font-weight:400;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--g2);text-align:right;padding:10px 18px 6px}
+.phase th:first-child{text-align:left}
+.phase td{padding:9px 18px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.phase td:first-child{text-align:left;white-space:normal}
+.phase tr.tot td{border-top:2px solid var(--ink);font-size:19px}
+.phase tr.tot td:not(:first-child){color:var(--gold-d)}
+.phase td small{display:block;font-size:13px;color:var(--g2)}
+@media(max-width:480px){.phase td,.phase th{padding-left:12px;padding-right:12px}.phase table{font-size:16px}}
+.extra{margin-top:12px;font-size:16px;line-height:1.55;color:#333;background:#fff;border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 8px 8px 0}
+details.how{margin-top:14px;font-size:15px;color:var(--g1);line-height:1.6}
+details.how summary{cursor:pointer;font-size:16px;color:var(--ink)}
+details.how ul{margin:8px 0 0 20px}
+
+.cta{text-align:center;padding:clamp(48px,8vh,80px) 24px 24px}
+.cta h2{font-weight:400;font-size:clamp(30px,4.5vw,44px)}
+.cta p{margin-top:10px;color:var(--g1);font-size:18px}
+.cta .btn{font-size:18px;padding:16px 34px;margin-top:22px;box-shadow:0 4px 16px -4px rgba(181,148,16,.4)}
+.disc{max-width:820px;margin:0 auto;padding:12px 24px clamp(40px,6vh,64px)}
+.disc-box{border-top:1px solid var(--line);padding-top:20px;font-size:15px;line-height:1.65;color:var(--g1)}
+.disc-box h2{font-weight:400;font-size:20px;color:var(--ink);margin-bottom:8px}
+.disc-box p+p{margin-top:8px}
+.disc-box strong{font-weight:400;color:var(--ink)}
+.foot{background:var(--ink);color:rgba(255,255,255,.55);padding:36px clamp(20px,5vw,48px);font-size:14px;line-height:1.7}
+.foot a{color:rgba(255,255,255,.8)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="topnav"><a href="/" style="display:flex;align-items:center"><img src="assets/logo-white.png" alt="Padua Co" style="height:36px;width:auto"></a>
+<a href="/review" class="btn">Find out. →</a></nav>
+
+<nav class="bar" aria-label="Federal benefit programs"><div><a href="/fers"><span data-l="en">FERS</span><span data-l="es">FERS</span></a><a href="/fehb"><span data-l="en">Medical plan</span><span data-l="es">Plan médico</span></a><a href="/fegli"><span data-l="en">Life insurance</span><span data-l="es">Seguro de vida</span></a><a href="/tsp"><span data-l="en">TSP</span><span data-l="es">TSP</span></a><a href="/fsafeds"><span data-l="en">FSAFEDS</span><span data-l="es">FSAFEDS</span></a><a href="/fedvip"><span data-l="en">FEDVIP</span><span data-l="es">FEDVIP</span></a></div></nav>
+
+<header class="hero"><div class="hero-in">
+<div class="kick"><span data-l="en">Retirement calculator</span><span data-l="es">Calculadora de retiro</span></div>
+<h1><span data-l="en">What you could get each month</span><span data-l="es">Lo que podrías recibir cada mes</span></h1>
+<p class="sub"><span data-l="en">Your FERS pension, the FERS supplement, Social Security and your TSP, in one place. It takes about two minutes.</span><span data-l="es">Tu pensión FERS, el suplemento FERS, el Seguro Social y tu TSP, todo en un lugar. Toma como dos minutos.</span></p>
+<div class="toggles"><div class="seg" role="group" aria-label="Language / Idioma"><button type="button" data-set="lang" data-v="en">EN</button><button type="button" data-set="lang" data-v="es">ES</button></div></div>
+</div></header>
+
+<main>
+<div class="wrap">
+<form class="card gate" id="gate" novalidate>
+<h2><span data-l="en">Before you start</span><span data-l="es">Antes de empezar</span></h2>
+<p class="hint"><span data-l="en">Tell us who you are and the calculators open right away.</span><span data-l="es">Dinos quién eres y las calculadoras se abren de inmediato.</span></p>
+<div class="row2">
+<div class="fld"><label for="g-fn"><span data-l="en">First name</span><span data-l="es">Nombre</span></label><input id="g-fn" name="firstname" autocomplete="given-name" required><em class="msg"><span data-l="en">Enter your first name.</span><span data-l="es">Escribe tu nombre.</span></em></div>
+<div class="fld"><label for="g-ln"><span data-l="en">Last name</span><span data-l="es">Apellido</span></label><input id="g-ln" name="lastname" autocomplete="family-name" required><em class="msg"><span data-l="en">Enter your last name.</span><span data-l="es">Escribe tu apellido.</span></em></div>
+<div class="fld"><label for="g-ph"><span data-l="en">Phone</span><span data-l="es">Teléfono</span></label><input id="g-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required><em class="msg"><span data-l="en">Enter a valid phone number.</span><span data-l="es">Escribe un teléfono válido.</span></em></div>
+<div class="fld"><label for="g-em"><span data-l="en">Email</span><span data-l="es">Email</span></label><input id="g-em" name="email" type="email" autocomplete="email" required><em class="msg"><span data-l="en">Enter a valid email.</span><span data-l="es">Escribe un email válido.</span></em></div>
+</div>
+<div class="cfld" data-f="consent"><label class="consent"><input type="checkbox" name="consent"><span class="ctext"><span data-l="en">I agree that <strong>Padua&nbsp;Co&nbsp;LLC</strong> &mdash; and, only after I approve an introduction, <strong>one participating company</strong> &mdash; may contact me at the phone number and email above about my retirement review, including by <strong>calls and text messages that may be autodialed or use a prerecorded or artificial voice</strong>. Consent is not a condition of receiving the review or of any purchase. Message and data rates may apply and message frequency varies. I can opt out at any time by replying STOP to a text, saying so on a call, or emailing <a href="mailto:paduaco@outlook.com">paduaco@outlook.com</a>. See the <a href="/disclaimer" target="_blank" rel="noopener">disclosures, privacy notice and terms</a>.</span><span data-l="es">Acepto que <strong>Padua&nbsp;Co&nbsp;LLC</strong> &mdash; y, solo después de que yo apruebe una presentación, <strong>una compañía participante</strong> &mdash; me contacte al teléfono y email de arriba sobre mi revisión de retiro, incluso con <strong>llamadas y mensajes de texto que pueden ser automáticos o usar una voz pregrabada o artificial</strong>. Dar este consentimiento no es una condición para recibir la revisión ni para ninguna compra. Pueden aplicar cargos por mensajes y datos, y la frecuencia de los mensajes varía. Puedo cancelar en cualquier momento respondiendo STOP a un texto, diciéndolo en una llamada o escribiendo a <a href="mailto:paduaco@outlook.com">paduaco@outlook.com</a>. Ver las <a href="/disclaimer" target="_blank" rel="noopener">divulgaciones, aviso de privacidad y términos</a>.</span></span></label><em class="msg"><span data-l="en">Please tick the box so we know we may contact you.</span><span data-l="es">Marca la casilla para saber que te podemos contactar.</span></em></div>
+<button type="submit" class="btn go"><span data-l="en">Open the calculator</span><span data-l="es">Abrir la calculadora</span> →</button>
+</form>
+<div id="calcs" hidden>
+<div class="tabs" role="tablist" aria-label="Calculator">
+<button type="button" role="tab" id="tab-fers" aria-controls="calc-fers" aria-selected="true" data-tab="fers"><span data-l="en">FERS + Social Security</span><span data-l="es">FERS + Seguro Social</span><small><span data-l="en">Most federal employees</span><span data-l="es">La mayoría de los empleados federales</span></small></button>
+<button type="button" role="tab" id="tab-leo" aria-controls="calc-leo" aria-selected="false" data-tab="leo"><span data-l="en">Law enforcement + Social Security</span><span data-l="es">Policía federal + Seguro Social</span><small><span data-l="en">Special retirement coverage</span><span data-l="es">Cubierta especial de retiro</span></small></button>
+</div>
+<section id="calc-fers" role="tabpanel" aria-labelledby="tab-fers"></section>
+<section id="calc-leo" role="tabpanel" aria-labelledby="tab-leo" hidden></section>
+</div>
+</div>
+
+<section class="cta">
+<h2><span data-l="en">Want a second look at your numbers?</span><span data-l="es">¿Quieres que revisemos tus números?</span></h2>
+<p><span data-l="en">Every situation is different. Let&#x27;s look at yours.</span><span data-l="es">Cada caso es distinto. Veamos el tuyo.</span></p>
+<a class="btn" href="/review#step-2" id="toReview"><span data-l="en">Get my free review</span><span data-l="es">Quiero mi revisión gratis</span> →</a>
+</section>
+
+<section class="disc" aria-labelledby="disc-h"><div class="disc-box">
+<h2 id="disc-h"><span data-l="en">About these numbers</span><span data-l="es">Sobre estos números</span></h2>
+<p><span data-l="en"><strong>This is an estimate only.</strong> It is not an official calculation and it does not decide whether you are eligible for, or would be approved for, any type of retirement, including disability retirement. Padua Co LLC is a private company and is not affiliated with OPM, the Social Security Administration, the Thrift Savings Plan or any federal agency. Only OPM can compute your actual annuity.</span><span data-l="es"><strong>Esto es solo un estimado.</strong> No es un cálculo oficial y no decide si eres elegible, ni si te aprobarían, ningún tipo de retiro, incluido el retiro por incapacidad. Padua Co LLC es una compañía privada y no está afiliada con OPM, la Administración del Seguro Social, el Thrift Savings Plan ni ninguna agencia federal. Solo OPM puede calcular tu anualidad real.</span></p>
+<p><span data-l="en"><strong>We do not work disability retirement cases.</strong></span><span data-l="es"><strong>No trabajamos casos de retiro por incapacidad.</strong></span></p>
+<p><span data-l="en">The estimate uses only what you type. Social Security is the amount you enter from your own statement. Amounts are before taxes, health and life insurance premiums and cost-of-living increases. The FERS supplement can go down if you earn wages after you retire. The TSP line is a simple withdrawal at the rate you choose, with no growth, taxes or early-withdrawal rules. Service means your creditable civilian service.</span><span data-l="es">El estimado usa solo lo que escribes. El Seguro Social es la cantidad que pones de tu propio estado de cuenta. Las cantidades son antes de impuestos, primas de seguro médico y de vida y aumentos por costo de vida. El suplemento FERS puede bajar si ganas salario después de retirarte. La línea del TSP es un retiro simple a la tasa que escojas, sin crecimiento, impuestos ni reglas de retiro temprano. Servicio significa tu servicio civil acreditable.</span></p>
+<p><span data-l="en">Formulas from:</span><span data-l="es">Fórmulas de:</span> <a href="https://www.opm.gov/retirement-services/fers-information/computation/" target="_blank" rel="noopener">OPM FERS computation</a> · <a href="https://www.opm.gov/retirement-services/fers-information/eligibility/" target="_blank" rel="noopener">OPM FERS eligibility</a> · <a href="https://www.ecfr.gov/current/title-5/chapter-I/subchapter-B/part-842/subpart-E" target="_blank" rel="noopener">5 CFR 842 subpart E</a></p>
+</div></section>
+</main>
+
+<footer class="foot"><div style="max-width:1100px;margin:0 auto">
+<p><span data-l="en">Padua Co LLC is a private company, <strong style="color:rgba(255,255,255,.85);font-weight:400">not a government agency</strong>, and is not affiliated with, endorsed by, or acting on behalf of OPM, the Thrift Savings Plan, the Department of Defense, the VA or any other federal agency. Nothing on this page is a benefit determination or individualized advice.</span><span data-l="es">Padua Co LLC es una compañía privada, <strong style="color:rgba(255,255,255,.85);font-weight:400">no una agencia del gobierno</strong>, y no está afiliada, respaldada ni actúa en nombre de OPM, el Thrift Savings Plan, el Departamento de Defensa, el VA ni ninguna otra agencia federal. Nada en esta página es una determinación de beneficios ni un consejo individual.</span></p>
+<p style="margin-top:16px"><a href="/disclaimer">Disclosures, Privacy &amp; Terms</a> · <a href="/">Back to home</a> · <a href="mailto:paduaco@outlook.com">paduaco@outlook.com</a></p>
+<p style="margin-top:16px">© 2011 Padua Co · All rights reserved</p>
+</div></footer>
+
+<script>
+(function(){var r=document.documentElement;
+function set(k,v){if(k==='track')return;r.setAttribute('data-'+k,v);if(k==='lang')r.lang=v;try{localStorage.setItem('pd-'+k,v)}catch(e){}
+document.querySelectorAll('[data-set='+k+']').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-set]');if(b)set(b.dataset.set,b.dataset.v)});
+var l=(navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en';
+try{l=localStorage.getItem('pd-lang')||l}catch(e){}
+set('lang',l)})();
+</script>
+<script>
+(function(){
+'use strict';
+// Bilingual text helper: both languages are rendered; CSS shows the selected one.
+function L(en,es){return '<span data-l="en">'+en+'</span><span data-l="es">'+es+'</span>';}
+var MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var MONTHS_ES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function monthOpts(){var s='<option value="">—</option>';for(var i=0;i<12;i++){s+='<option value="'+i+'">'+MONTHS_EN[i]+' / '+MONTHS_ES[i]+'</option>';}return s;}
+
+// ---------- Rules (OPM / 5 CFR 842) ----------
+// Minimum Retirement Age by birth year, in months (OPM FERS eligibility table).
+function mraMonths(by){
+  if(by<1948)return 55*12;
+  if(by<=1952)return 55*12+2*(by-1947);
+  if(by<=1964)return 56*12;
+  if(by<=1969)return 56*12+2*(by-1964);
+  return 57*12;
+}
+var A62=62*12,A60=60*12,A50=50*12;
+
+function money(n){n=Math.max(0,Math.round(n||0));return '$'+n.toLocaleString('en-US');}
+function ageText(m){var y=Math.floor(m/12),mo=m%12;return mo?L(y+' and '+mo+' months',y+' y '+mo+' meses'):L(String(y),String(y));}
+function num(v){v=String(v==null?'':v).replace(/[$,\s]/g,'');return v===''?NaN:Number(v);}
+
+// Regular FERS basic annuity, yearly. 1.1% if 62+ at commencement with 20+ years.
+function regularYearly(h,sY,startAgeM){return h*sY*((startAgeM>=A62&&sY>=20)?0.011:0.01);}
+// Special provision (LEO/FF/ATC), yearly: 1.7% for first 20 years, 1% after.
+function leoYearly(h,sY){return h*(0.017*Math.min(sY,20)+0.01*Math.max(sY-20,0));}
+// FERS supplement, monthly: SS age-62 estimate x creditable service (whole years, max 40) / 40.
+function supplementMonthly(ss62,sY){return ss62*Math.min(40,Math.round(sY))/40;}
+
+function calc(mode,v){
+  var res={phases:[],extra:'',how:[]};
+  var ageM=v.ageM, sM=v.sM, sY=sM/12, h=v.h, mra=v.mra;
+  var surv=v.surv===2?0.9:(v.surv===1?0.95:1);
+  var ss62=v.ss62||0, ssdi=v.ssdi||0;
+  var tsp=(v.tspBal>0&&v.tspRate>0)?v.tspBal*v.tspRate/100/12:0;
+  var survNote=v.surv===2?L(' (after the 10% full survivor reduction)',' (después de la reducción de 10% por sobreviviente completo)'):(v.surv===1?L(' (after the 5% partial survivor reduction)',' (después de la reducción de 5% por sobreviviente parcial)'):'');
+  var pensionLabel=L('FERS pension','Pensión FERS')+(survNote?'<small>'+survNote+'</small>':'');
+  var ssLabel=L('Social Security','Seguro Social')+'<small>'+L('your estimate at 62','tu estimado a los 62')+'</small>';
+  var tspLabel=L('TSP withdrawals','Retiros del TSP')+'<small>'+L(v.tspRate+'% a year',v.tspRate+'% al año')+'</small>';
+  function lines(p,sup,ss,ssL){var a=[];a.push([pensionLabel,p]);if(sup>0)a.push([L('FERS supplement','Suplemento FERS')+'<small>'+L('ends at 62','termina a los 62')+'</small>',sup]);if(ss>0)a.push([ssL||ssLabel,ss]);if(tsp>0)a.push([tspLabel,tsp]);return a;}
+  function addPhase(t,a){res.phases.push({title:t,lines:a});}
+  var from62=L('From age 62 on','Desde los 62 en adelante');
+  var retiredAt=ageM>=A62;
+
+  // ---- Disability (only when the visitor picks it) ----
+  if(v.leave==='dis'){
+    if(sM<18){res.type=L('Not enough service for disability retirement','No tienes suficiente servicio para retiro por incapacidad');res.desc=L('FERS disability retirement needs at least 18 months of creditable service.','El retiro por incapacidad de FERS requiere por lo menos 18 meses de servicio acreditable.');return res;}
+    var earned=((mode==='leo'&&((ageM>=A50&&sY>=20)||sY>=25))?leoYearly(h,sY):regularYearly(h,sY,ageM))/12;
+    res.type=L('Disability retirement','Retiro por incapacidad');
+    if(retiredAt){
+      res.desc=L('At 62 or older, a disability annuity is figured like a regular one: 1% of your high-3 for each year of service, or 1.1% with 20 years or more.','A los 62 o más, la anualidad por incapacidad se calcula como una regular: 1% de tu high-3 por cada año de servicio, o 1.1% con 20 años o más.');
+      addPhase(L('From retirement','Desde que te retiras'),lines(regularYearly(h,sY,ageM)/12*surv,0,ssdi>0?ssdi:ss62));
+      return res;
+    }
+    var y1=Math.max(0.6*h/12-ssdi,earned), y2=Math.max(0.4*h/12-0.6*ssdi,earned);
+    var sAt62=sY+(A62-ageM)/12, re62=regularYearly(h,sAt62,A62)/12;
+    var ssdiLabel=L('Social Security disability','Incapacidad del Seguro Social')+'<small>'+L('the amount you entered','la cantidad que pusiste')+'</small>';
+    res.desc=L('First 12 months: 60% of your high-3 minus all of your Social Security disability benefit. After that until 62: 40% of your high-3 minus 60% of it. If your regular earned pension is higher, you get that instead. At 62 it is recalculated as if you had worked until 62.','Primeros 12 meses: 60% de tu high-3 menos todo tu beneficio de incapacidad del Seguro Social. Después, hasta los 62: 40% de tu high-3 menos el 60% de ese beneficio. Si tu pensión regular ganada es mayor, recibes esa. A los 62 se recalcula como si hubieras trabajado hasta los 62.');
+    addPhase(ageM+12<A62?L('First 12 months','Primeros 12 meses'):L('From retirement until 62','Desde que te retiras hasta los 62'),lines(y1*surv,0,ssdi,ssdiLabel));
+    if(ageM+12<A62)addPhase(L('After 12 months, until 62','Después de 12 meses, hasta los 62'),lines(y2*surv,0,ssdi,ssdiLabel));
+    addPhase(from62,lines(re62*surv,0,ssdi>0?ssdi:ss62,ssdi>0?ssdiLabel:null));
+    res.how.push(L('Service counted at 62: '+sAt62.toFixed(1)+' years, including time on disability. Cost-of-living increases are not included.','Servicio contado a los 62: '+sAt62.toFixed(1)+' años, incluido el tiempo en incapacidad. No incluye aumentos por costo de vida.'));
+    return res;
+  }
+
+  // ---- Law enforcement special provision ----
+  if(mode==='leo'){
+    if((ageM>=A50&&sY>=20)||sY>=25){
+      var lp=leoYearly(h,sY)/12*surv, sup=retiredAt?0:supplementMonthly(ss62,sY);
+      res.type=L('Law enforcement retirement','Retiro de policía federal');
+      res.desc=L('You meet the special provision rule (age 50 with 20 years, or any age with 25). Your pension is 1.7% of your high-3 for each of your first 20 years and 1% for each year after. The FERS supplement is paid until 62.','Cumples la regla de cubierta especial (50 años con 20 de servicio, o cualquier edad con 25). Tu pensión es 1.7% de tu high-3 por cada uno de tus primeros 20 años y 1% por cada año después. El suplemento FERS se paga hasta los 62.');
+      if(retiredAt){addPhase(L('From retirement','Desde que te retiras'),lines(lp,0,ss62));}
+      else{addPhase(L('From retirement until 62','Desde que te retiras hasta los 62'),lines(lp,sup,0));addPhase(from62,lines(lp,0,ss62));}
+      res.how.push(L('Pension: '+money(h)+' × (1.7% × '+Math.min(sY,20).toFixed(1)+' + 1% × '+Math.max(sY-20,0).toFixed(1)+' years) ÷ 12.','Pensión: '+money(h)+' × (1.7% × '+Math.min(sY,20).toFixed(1)+' + 1% × '+Math.max(sY-20,0).toFixed(1)+' años) ÷ 12.'));
+      if(sup>0)res.how.push(L('Supplement: '+money(ss62)+' × '+Math.min(40,Math.round(sY))+' years ÷ 40.','Suplemento: '+money(ss62)+' × '+Math.min(40,Math.round(sY))+' años ÷ 40.'));
+      return res;
+    }
+    res.extra=L('You don’t meet the law enforcement rule yet (age 50 with 20 years, or any age with 25), so we used the regular FERS rules below.','Todavía no cumples la regla de policía federal (50 años con 20 de servicio, o cualquier edad con 25), así que usamos las reglas regulares de FERS.');
+  }
+
+  // ---- Early retirement offer (VERA / discontinued service), FERS tab ----
+  if(mode==='fers'&&v.leave==='early'){
+    if((ageM>=A50&&sY>=20)||sY>=25){
+      var ep=regularYearly(h,sY,ageM)/12*surv, esup=supplementMonthly(ss62,sY);
+      res.type=L('Early retirement (agency offer)','Retiro temprano (oferta de la agencia)');
+      res.desc=L('With an agency early-out offer or a discontinued service retirement, you can go at 50 with 20 years or at any age with 25. There is no age reduction. The FERS supplement starts at your minimum retirement age ('+ageTextPlain(mra,'en')+') and ends at 62.','Con una oferta de retiro temprano de la agencia o un retiro por servicio descontinuado, te puedes ir a los 50 con 20 años o a cualquier edad con 25. No hay reducción por edad. El suplemento FERS empieza a tu edad mínima de retiro ('+ageTextPlain(mra,'es')+') y termina a los 62.');
+      if(retiredAt){addPhase(L('From retirement','Desde que te retiras'),lines(ep,0,ss62));}
+      else{
+        if(ageM<mra)addPhase(L('From retirement until age ','Desde que te retiras hasta los ')+ageText(mra),lines(ep,0,0));
+        addPhase(ageM<mra?L('From age ','Desde los ')+ageText(mra)+L(' until 62',' hasta los 62'):L('From retirement until 62','Desde que te retiras hasta los 62'),lines(ep,esup,0));
+        addPhase(from62,lines(ep,0,ss62));
+      }
+      howRegular(res,h,sY,ageM,ss62,esup>0);
+      return res;
+    }
+    res.extra=L('An early-out needs age 50 with 20 years, or any age with 25. You don’t meet that, so we used the regular FERS rules below.','El retiro temprano requiere 50 años con 20 de servicio, o cualquier edad con 25. No lo cumples, así que usamos las reglas regulares de FERS.');
+  }
+
+  // ---- Regular FERS ----
+  if(sY>=5&&ageM>=A62 || sY>=20&&ageM>=A60 || sY>=30&&ageM>=mra){
+    var ip=regularYearly(h,sY,ageM)/12*surv, isup=retiredAt?0:supplementMonthly(ss62,sY);
+    res.type=L('Immediate retirement, no reduction','Retiro inmediato, sin reducción');
+    res.desc=retiredAt
+      ?L('You are 62 or older with at least 5 years. Your pension is 1% of your high-3 for each year of service, or 1.1% because you have 20 years or more.'.replace(', or 1.1% because you have 20 years or more',sY>=20?' (1.1% because you have 20 years or more)':''),'Tienes 62 años o más con por lo menos 5 años de servicio. Tu pensión es 1% de tu high-3 por cada año de servicio'+(sY>=20?' (1.1% porque tienes 20 años o más)':'')+'.')
+      :L('You meet '+(ageM>=A60&&sY>=20?'age 60 with 20 years':'your minimum retirement age with 30 years')+'. Your pension is 1% of your high-3 for each year of service, and the FERS supplement is paid until 62.','Cumples '+(ageM>=A60&&sY>=20?'60 años con 20 de servicio':'tu edad mínima de retiro con 30 años')+'. Tu pensión es 1% de tu high-3 por cada año de servicio, y el suplemento FERS se paga hasta los 62.');
+    if(retiredAt){addPhase(L('From retirement','Desde que te retiras'),lines(ip,0,ss62));}
+    else{addPhase(L('From retirement until 62','Desde que te retiras hasta los 62'),lines(ip,isup,0));addPhase(from62,lines(ip,0,ss62));}
+    howRegular(res,h,sY,ageM,ss62,isup>0);
+    return res;
+  }
+  if(sY>=10&&ageM>=mra){
+    // MRA+10: reduced 5% a year (5/12 of 1% a month) under 62, unless 20+ years and starting at 60+.
+    var start=v.post==='62'?A62:(v.post==='60'&&sY>=20?Math.max(A60,ageM):ageM);
+    if(start<ageM)start=ageM;
+    var under=(sY>=20&&start>=A60)?0:Math.max(0,A62-start), red=under*(5/12)/100;
+    var base=regularYearly(h,sY,start)/12;
+    var mp=base*(1-red)*surv;
+    res.type=L('Minimum retirement age + 10 years','Edad mínima de retiro + 10 años');
+    res.desc=L('You are at your minimum retirement age ('+ageTextPlain(mra,'en')+') with 10 to 29 years. If your pension starts before 62, it drops 5% for each year you are under 62. There is no FERS supplement with this type.','Estás en tu edad mínima de retiro ('+ageTextPlain(mra,'es')+') con 10 a 29 años. Si tu pensión empieza antes de los 62, baja 5% por cada año antes de los 62. Este tipo no tiene suplemento FERS.');
+    var s62=L('From age 62 on','Desde los 62 en adelante');
+    if(start>ageM)addPhase(L('From retirement until age ','Desde que te retiras hasta los ')+ageText(start),lines(0,0,0));
+    if(start<A62){addPhase((start>ageM?L('From age ','Desde los ')+ageText(start):L('From retirement','Desde que te retiras'))+L(' until 62',' hasta los 62'),lines(mp,0,0));addPhase(s62,lines(mp,0,ss62));}
+    else addPhase(s62,lines(mp,0,ss62));
+    var full=base*surv, opts=[];
+    if(sY>=20&&ageM<A60&&start<A60)opts.push(L('start at 60: '+money(full)+' a month, no reduction','empezar a los 60: '+money(full)+' al mes, sin reducción'));
+    if(start<A62&&!(sY>=20&&start>=A60))opts.push(L('start at 62: '+money(regularYearly(h,sY,A62)/12*surv)+' a month, no reduction','empezar a los 62: '+money(regularYearly(h,sY,A62)/12*surv)+' al mes, sin reducción'));
+    if(red>0)res.extra=(res.extra?res.extra+'<br>':'')+L('Your pension is reduced by '+(red*100).toFixed(1)+'%. If you wait to start it: ','Tu pensión baja '+(red*100).toFixed(1)+'%. Si esperas para empezarla: ')+opts.join(L('; or ','; o '))+'.';
+    res.how.push(L('Pension: '+money(h)+' × 1% × '+sY.toFixed(1)+' years ÷ 12, minus '+(red*100).toFixed(1)+'%.','Pensión: '+money(h)+' × 1% × '+sY.toFixed(1)+' años ÷ 12, menos '+(red*100).toFixed(1)+'%.'));
+    return res;
+  }
+  if(sY>=5){
+    // Deferred: leaves before immediate eligibility; pension starts later.
+    var ds=sY>=30?Math.max(mra,ageM):(sY>=20?A60:A62);
+    var dp=regularYearly(h,sY,ds)/12*surv;
+    res.type=L('Deferred retirement','Retiro diferido');
+    res.desc=L('You would leave before you can retire right away. With 5 years or more you keep a pension that starts later: at 62, at 60 with 20 years, or at your minimum retirement age with 30 years. There is no FERS supplement.','Te irías antes de poder retirarte de inmediato. Con 5 años o más conservas una pensión que empieza más tarde: a los 62, a los 60 con 20 años o a tu edad mínima de retiro con 30 años. No hay suplemento FERS.');
+    if(ds>ageM)addPhase(L('From leaving until age ','Desde que te vas hasta los ')+ageText(ds),lines(0,0,0));
+    if(ds<A62){addPhase(L('From age ','Desde los ')+ageText(ds)+L(' until 62',' hasta los 62'),lines(dp,0,0));addPhase(from62,lines(dp,0,ss62));}
+    else addPhase(from62,lines(dp,0,ss62));
+    if(sY>=10&&sY<20&&mra<A62)res.extra=(res.extra?res.extra+'<br>':'')+L('You could also start it at your minimum retirement age ('+ageTextPlain(mra,'en')+'), reduced 5% for each year under 62.','También podrías empezarla a tu edad mínima de retiro ('+ageTextPlain(mra,'es')+'), con 5% menos por cada año antes de los 62.');
+    howRegular(res,h,sY,ds,ss62,false);
+    return res;
+  }
+  res.type=L('No FERS pension yet','Todavía no hay pensión FERS');
+  res.desc=L('A FERS pension needs at least 5 years of creditable service. With less, you can ask for a refund of your retirement contributions.','La pensión FERS requiere por lo menos 5 años de servicio acreditable. Con menos, puedes pedir el reembolso de tus aportaciones al retiro.');
+  addPhase(L('From leaving','Desde que te vas'),lines(0,0,0));
+  if(ageM<A62)addPhase(from62,lines(0,0,ss62));
+  return res;
+}
+function ageTextPlain(m,l){var y=Math.floor(m/12),mo=m%12;if(!mo)return String(y);return l==='es'?y+' y '+mo+' meses':y+' and '+mo+' months';}
+function howRegular(res,h,sY,startM,ss62,sup){
+  var r=(startM>=A62&&sY>=20)?'1.1%':'1%';
+  res.how.push(L('Pension: '+money(h)+' × '+r+' × '+sY.toFixed(1)+' years ÷ 12.','Pensión: '+money(h)+' × '+r+' × '+sY.toFixed(1)+' años ÷ 12.'));
+  if(sup)res.how.push(L('Supplement: '+money(ss62)+' × '+Math.min(40,Math.round(sY))+' years ÷ 40.','Suplemento: '+money(ss62)+' × '+Math.min(40,Math.round(sY))+' años ÷ 40.'));
+}
+
+// ---------- Form ----------
+function formHTML(mode){
+  var p=mode+'-';
+  var leave=mode==='fers'
+    ?'<label class="opt"><input type="radio" name="leave" value="own" checked><span>'+L('Retiring on my own','Me retiro por mi cuenta')+'</span></label>'
+     +'<label class="opt"><input type="radio" name="leave" value="early"><span>'+L('Agency early-out offer or discontinued service','Oferta de retiro temprano o servicio descontinuado')+'<small>'+L('Also called VERA or DSR','También conocido como VERA o DSR')+'</small></span></label>'
+     +'<label class="opt"><input type="radio" name="leave" value="dis"><span>'+L('Disability retirement','Retiro por incapacidad')+'</span></label>'
+    :'<label class="opt"><input type="radio" name="leave" value="own" checked><span>'+L('Retiring on my own','Me retiro por mi cuenta')+'</span></label>'
+     +'<label class="opt"><input type="radio" name="leave" value="dis"><span>'+L('Disability retirement','Retiro por incapacidad')+'</span></label>';
+  var intro=mode==='fers'
+    ?L('For federal employees under the regular FERS rules. We figure out your retirement type from your age and service.','Para empleados federales bajo las reglas regulares de FERS. Calculamos tu tipo de retiro con tu edad y tu servicio.')
+    :L('For positions officially covered by the special retirement provisions for law enforcement officers. Firefighters and air traffic controllers use the same formula. Count only your covered service.','Para puestos cubiertos oficialmente por las disposiciones especiales de retiro para policías federales. Los bomberos y controladores aéreos usan la misma fórmula. Cuenta solo tu servicio cubierto.');
+  return '<p class="intro">'+intro+'</p>'
+  +'<form novalidate autocomplete="off" onsubmit="return false">'
+  +'<div class="card"><h2>'+L('About you','Sobre ti')+'</h2><div class="grid">'
+  +'<div class="fld"><span class="lab">'+L('Date of birth','Fecha de nacimiento')+'</span><div class="pair"><select name="bm" aria-label="Birth month">'+monthOpts()+'</select><input name="by" type="number" inputmode="numeric" min="1940" max="2010" placeholder="1970" aria-label="Birth year"></div></div>'
+  +'<div class="fld"><span class="lab">'+L('When you plan to retire','Cuándo planeas retirarte')+'</span><div class="pair"><select name="rm" aria-label="Retirement month">'+monthOpts()+'</select><input name="ry" type="number" inputmode="numeric" min="2025" max="2075" placeholder="2030" aria-label="Retirement year"></div></div>'
+  +'<div class="fld"><span class="lab">'+L(mode==='leo'?'Covered service when you retire':'Service when you retire','Servicio '+(mode==='leo'?'cubierto ':'')+'cuando te retires')+'</span><div class="pair"><input name="sy" type="number" inputmode="numeric" min="0" max="50" placeholder="'+(mode==='leo'?'20':'30')+'" aria-label="Years"><input name="sm" type="number" inputmode="numeric" min="0" max="11" placeholder="0" aria-label="Months"></div><span class="hint" style="display:block;margin-top:4px">'+L('Years, months','Años, meses')+'</span></div>'
+  +'<div class="fld"><label for="'+p+'h">'+L('High-3 average salary (yearly)','Salario promedio high-3 (anual)')+'</label><div class="money"><span class="pre">$</span><input id="'+p+'h" name="h" inputmode="decimal" placeholder="85,000"></div><span class="hint" style="display:block;margin-top:4px">'+L('Your highest 3 years in a row of basic pay','Tus 3 años seguidos más altos de paga básica')+'</span></div>'
+  +'</div></div>'
+  +'<div class="card"><h2>'+L('How you leave','Cómo te vas')+'</h2><div class="opts">'+leave+'</div>'
+  +'<div class="fld" data-show="post" hidden style="margin-top:14px"><label for="'+p+'post">'+L('When should your pension start?','¿Cuándo empieza tu pensión?')+'</label><select id="'+p+'post" name="post"><option value="now">'+L('Right away (reduced)','De inmediato (reducida)').replace(/<[^>]+>/g,'')+'</option><option value="60">At 60 / A los 60</option><option value="62">At 62 / A los 62</option></select></div>'
+  +'</div>'
+  +'<div class="card"><h2>'+L('Social Security','Seguro Social')+'</h2><p class="hint">'+L('Sign in to <a href="https://www.ssa.gov/myaccount/" target="_blank" rel="noopener">my Social Security</a> and copy your monthly estimate at age 62.','Entra a <a href="https://www.ssa.gov/myaccount/" target="_blank" rel="noopener">my Social Security</a> y copia tu estimado mensual a los 62 años.')+'</p><div class="grid">'
+  +'<div class="fld"><label for="'+p+'ss">'+L('Monthly estimate at 62','Estimado mensual a los 62')+'</label><div class="money"><span class="pre">$</span><input id="'+p+'ss" name="ss" inputmode="decimal" placeholder="1,800"></div></div>'
+  +'<div class="fld" data-show="dis" hidden><label for="'+p+'ssdi">'+L('Social Security disability benefit (monthly), if any','Beneficio de incapacidad del Seguro Social (mensual), si recibes')+'</label><div class="money"><span class="pre">$</span><input id="'+p+'ssdi" name="ssdi" inputmode="decimal" placeholder="0"></div></div>'
+  +'</div></div>'
+  +'<div class="card"><h2>'+L('Survivor benefit and TSP','Beneficio de sobreviviente y TSP')+'</h2><div class="grid">'
+  +'<div class="fld"><label for="'+p+'surv">'+L('Survivor benefit for your spouse','Beneficio de sobreviviente para tu cónyuge')+'</label><select id="'+p+'surv" name="surv"><option value="0">None / Ninguno</option><option value="1">Partial / Parcial (−5%)</option><option value="2">Full / Completo (−10%)</option></select></div>'
+  +'<div class="fld"><label for="'+p+'tb">'+L('TSP balance (optional)','Balance del TSP (opcional)')+'</label><div class="money"><span class="pre">$</span><input id="'+p+'tb" name="tb" inputmode="decimal" placeholder="250,000"></div></div>'
+  +'<div class="fld"><label for="'+p+'tr">'+L('Yearly TSP withdrawal rate','Tasa anual de retiro del TSP')+'</label><select id="'+p+'tr" name="tr"><option value="3">3%</option><option value="3.5">3.5%</option><option value="4" selected>4%</option><option value="4.5">4.5%</option><option value="5">5%</option></select></div>'
+  +'</div></div>'
+  +'</form>'
+  +'<div class="result" aria-live="polite"></div>';
+}
+
+function read(form){
+  var e=form.elements;
+  var bm=e.bm.value,by=num(e.by.value),rm=e.rm.value,ry=num(e.ry.value),sy=num(e.sy.value),sm=num(e.sm.value)||0,h=num(e.h.value);
+  var leave=form.querySelector('input[name=leave]:checked').value;
+  if(bm===''||rm===''||!(by>1900)||!(ry>1900)||!(sy>=0)||!(h>0))return null;
+  var ageM=(ry*12+Number(rm))-(by*12+Number(bm));
+  if(ageM<18*12||ageM>90*12)return {bad:true};
+  return {ageM:ageM,sM:Math.round(sy*12+Math.min(11,Math.max(0,sm))),h:h,mra:mraMonths(by),leave:leave,
+    ss62:num(e.ss.value)||0,ssdi:num(e.ssdi.value)||0,surv:Number(e.surv.value),tspBal:num(e.tb.value)||0,tspRate:Number(e.tr.value),post:e.post.value};
+}
+
+function render(panel,mode){
+  var form=panel.querySelector('form'),out=panel.querySelector('.result');
+  var v=read(form);
+  var isDis=form.querySelector('input[name=leave]:checked').value==='dis';
+  panel.querySelector('[data-show=dis]').hidden=!isDis;
+  var showPost=false;
+  if(!v){out.innerHTML='<div class="empty">'+L('Fill in your birth date, retirement date, service and high-3 salary to see your estimate.','Llena tu fecha de nacimiento, fecha de retiro, servicio y salario high-3 para ver tu estimado.')+'</div>';panel.querySelector('[data-show=post]').hidden=true;return;}
+  if(v.bad){out.innerHTML='<div class="empty">'+L('Please check your birth date and retirement date.','Revisa tu fecha de nacimiento y tu fecha de retiro.')+'</div>';return;}
+  var r=calc(mode,v);
+  // Show the "when to start" choice only when the result is MRA+10.
+  var sY=v.sM/12;
+  showPost=v.leave!=='dis'&&!(mode==='leo'&&((v.ageM>=A50&&sY>=20)||sY>=25))&&!(mode==='fers'&&v.leave==='early'&&((v.ageM>=A50&&sY>=20)||sY>=25))
+    &&!(sY>=5&&v.ageM>=A62||sY>=20&&v.ageM>=A60||sY>=30&&v.ageM>=v.mra)&&sY>=10&&v.ageM>=v.mra;
+  var postSel=panel.querySelector('[data-show=post]');postSel.hidden=!showPost;
+  if(showPost){postSel.querySelector('option[value="60"]').disabled=!(sY>=20);}
+  var h='<div class="type"><div class="kick">'+L('Your retirement type','Tu tipo de retiro')+' · '+L('age ','edad ')+ageText(v.ageM)+'</div><h3>'+r.type+'</h3><p>'+(r.desc||'')+'</p></div>';
+  if(r.extra)h+='<div class="extra">'+r.extra+'</div>';
+  r.phases.forEach(function(ph){
+    var tot=0;
+    h+='<div class="phase"><h4>'+ph.title+'</h4><table><thead><tr><th></th><th>'+L('Monthly','Mensual')+'</th><th>'+L('Yearly','Anual')+'</th></tr></thead><tbody>';
+    ph.lines.forEach(function(li){tot+=li[1];h+='<tr><td>'+li[0]+'</td><td>'+money(li[1])+'</td><td>'+money(li[1]*12)+'</td></tr>';});
+    h+='<tr class="tot"><td>'+L('Total','Total')+'</td><td>'+money(tot)+'</td><td>'+money(tot*12)+'</td></tr></tbody></table></div>';
+  });
+  if(r.how.length)h+='<details class="how"><summary>'+L('How we figured this','Cómo lo calculamos')+'</summary><ul>'+r.how.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></details>';
+  out.innerHTML=h;
+}
+
+['fers','leo'].forEach(function(mode){
+  var panel=document.getElementById('calc-'+mode);
+  panel.innerHTML=formHTML(mode);
+  var go=function(){render(panel,mode);};
+  panel.addEventListener('input',go);panel.addEventListener('change',go);
+  go();
+});
+
+// Tabs
+var tabs=document.querySelectorAll('[role=tab]');
+function pick(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});}
+tabs.forEach(function(b){b.addEventListener('click',function(){pick(b);});b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var i=[].indexOf.call(tabs,b),n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n);n.focus();}});});
+if(location.hash==='#leo')pick(document.getElementById('tab-leo'));
+})();
+// ---------- Contact gate (sends to HubSpot, same form as the review page step 1) ----------
+(function(){
+var HUBSPOT={portalId:"51313709",contactFormId:"eee239f9-fa2e-42c5-aba2-a7998124715b"}; // "Funnel - Step 1 Contact"
+var HS_OPTIONAL=['consent_to_contact','consent_text'];
+var g=document.getElementById('gate'),calcs=document.getElementById('calcs');
+function open(){g.hidden=true;calcs.hidden=false;}
+try{if(sessionStorage.getItem('pd-contact'))open();}catch(e){}
+function hsSubmit(fields,allowPrune){
+  var hutk=(document.cookie.match(/hubspotutk=([^;]+)/)||[])[1];
+  var ctx={pageUri:location.href,pageName:document.title};if(hutk)ctx.hutk=hutk;
+  return fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+HUBSPOT.portalId+'/'+HUBSPOT.contactFormId,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({fields:Object.keys(fields).map(function(k){return {objectTypeId:'0-1',name:k,value:String(fields[k])};}),context:ctx})
+  }).then(function(r){if(r.ok)return;return r.text().then(function(t){
+    if(allowPrune!==false&&r.status===400&&/FIELD_NOT_IN_FORM_DEFINITION/.test(t)){var p={};Object.keys(fields).forEach(function(k){if(HS_OPTIONAL.indexOf(k)<0)p[k]=fields[k];});return hsSubmit(p,false);}
+    console.error('HubSpot error',r.status,t);});}).catch(function(e){console.error('HubSpot network error',e);});
+}
+function val(n){return (g.elements[n].value||'').trim();}
+function mark(n,ok){var w=g.elements[n].closest('.fld,.cfld');w.classList.toggle('bad',!ok);return ok;}
+g.addEventListener('input',function(e){var b=e.target.closest('.bad');if(b)b.classList.remove('bad');});
+g.addEventListener('submit',function(e){
+  e.preventDefault();
+  var ok=[mark('firstname',!!val('firstname')),mark('lastname',!!val('lastname')),mark('phone',val('phone').replace(/\D/g,'').length>=10),
+    mark('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))),mark('consent',g.elements.consent.checked)].every(Boolean);
+  if(!ok)return;
+  var lang=document.documentElement.getAttribute('data-lang')||'en';
+  var ct=g.querySelector('.ctext [data-l='+lang+']');
+  var c={firstname:val('firstname'),lastname:val('lastname'),phone:val('phone'),email:val('email'),consent_to_contact:true,consent_text:ct?ct.innerText.replace(/\s+/g,' ').trim():''};
+  hsSubmit(c);
+  try{sessionStorage.setItem('pd-contact',JSON.stringify({firstname:c.firstname,lastname:c.lastname,phone:c.phone,email:c.email}));}catch(e){}
+  try{gtag('event','calculator_contact_submitted');}catch(e){}
+  open();window.scrollTo({top:g.parentNode.offsetTop-10,behavior:'smooth'});
+});
+})();
+
+</script>
+</body>
+</html>
