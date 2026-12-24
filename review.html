@@ -391,6 +391,17 @@ f.querySelectorAll('[name=location]').forEach(r => r.addEventListener('change', 
 }));
 
 f.addEventListener('input', e => e.target.closest('.bad')?.classList.remove('bad'));
+/* Coming from /calculator (#step-2): the visitor already gave name, phone, email and
+   the same contact consent there, and it was sent to HubSpot. Prefill step 1 and start at step 2. */
+(function(){
+  if (location.hash !== '#step-2') return;
+  let c = null; try { c = JSON.parse(sessionStorage.getItem('pd-contact') || 'null'); } catch(e) {}
+  if (!c) return;
+  ['firstname','lastname','phone','email'].forEach(k => { if (c[k]) $(k).value = c[k]; });
+  $('consent').checked = true;
+  contactSent = true;
+  if (validate(1)) show(2);
+})();
 </script>
 </body>
 </html>
