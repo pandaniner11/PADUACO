@@ -159,10 +159,12 @@ button{font:inherit;cursor:pointer;border:none}
 </div>
 
 <script>
-/* ===== CONFIG: fill in checklistFormId from HubSpot ("Free checklist" form) ===== */
+/* ===== CONFIG =====
+   For now checklist leads go to the existing "Funnel - Step 1 Contact" form (the one /review uses),
+   tagged padua_lead_source "Free checklist". Swap in a dedicated "Free checklist" form ID later if you make one. */
 const HUBSPOT = {
   portalId: "51313709",
-  checklistFormId: ""   // "Free checklist" form ID. Until it is set, the download still works but no lead is saved.
+  checklistFormId: "eee239f9-fa2e-42c5-aba2-a7998124715b"   // "Funnel - Step 1 Contact"
 };
 const LEAD_SOURCE = 'Free checklist';   // same value the review page uses for padua_lead_source
 
