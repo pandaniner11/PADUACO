@@ -1,6 +1,6 @@
 /* Padua Co seasonal theme.
  * Christmas: Dec 1 to Dec 30 (falling snow + Santa hat on the logo).
- * New Year: Dec 31 to Jan 2 (fireworks + a "Happy New Year" tag on the logo).
+ * New Year: Dec 31 to Jan 2 (fireworks + a party hat on the logo).
  * Dates use Puerto Rico time (UTC-4, no daylight saving). Off the rest of the year.
  * Preview any look with ?theme=christmas, ?theme=newyeareve, ?theme=newyear or ?theme=off.
  * Original CSS/SVG/canvas art. No external requests. Never blocks clicks.
@@ -40,14 +40,9 @@
   var css = '' +
     '.pc-logo-wrap{position:relative;display:inline-block;line-height:0}' +
     '.pc-hat{position:absolute;pointer-events:none;width:46%;max-width:none;left:-9%;top:-30%;' +
-      'transform:rotate(-18deg);transform-origin:50% 100%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}' +
-    '.pc-ny{position:absolute;pointer-events:none;right:-6px;top:-13px;transform:rotate(-5deg);' +
-      'background:linear-gradient(135deg,#D9B53A,#B59410);color:#181818;font:700 10px/1 Georgia,"Times New Roman",serif;' +
-      'letter-spacing:.04em;white-space:nowrap;padding:4px 8px;border-radius:999px;' +
-      'box-shadow:0 2px 6px rgba(0,0,0,.35)}' +
+      'transform:rotate(-6deg);transform-origin:50% 100%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}' +
     '.pc-hat svg{display:block;width:100%;height:auto}' +
-    '.pc-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000}' +
-    '@media (max-width:480px){.pc-ny{font-size:9px;padding:3px 6px;top:-11px}}';
+    '.pc-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000}' ;
   var style = document.createElement('style');
   style.textContent = css;
   document.head.appendChild(style);
@@ -61,6 +56,17 @@
     '<rect x="3" y="46" width="54" height="6" rx="3" fill="#E9E4DA"/>' +
     '</svg>';
 
+  var PARTY_SVG = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<path d="M14 56 L32 10 L50 56 Z" fill="#D9B53A"/>' +
+    '<path d="M32 10 L50 56 L40 56 Z" fill="#B59410"/>' +
+    '<path d="M24.6 37 L39.4 37 L41.2 41.6 L22.8 41.6 Z M28.5 27 L35.5 27 L37 30.8 L27 30.8 Z" fill="#181818" opacity=".85"/>' +
+    '<path d="M19.8 49 L44.2 49 L45.6 52.6 L18.4 52.6 Z" fill="#FFFFFF" opacity=".9"/>' +
+    '<circle cx="26" cy="46" r="1.3" fill="#FFFFFF"/><circle cx="37" cy="45" r="1.1" fill="#FFFFFF"/><circle cx="31" cy="34" r="1" fill="#FFFFFF"/>' +
+    '<ellipse cx="32" cy="57" rx="20" ry="4" fill="#8E7410" stroke="#F5E6A8" stroke-width="1.5"/>' +
+    '<path d="M32 10 C26 4 22 8 25 11 M32 10 C38 3 43 7 39 10 M32 10 C31 3 34 1 35 3" stroke="#FF5A5F" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="32" cy="9" r="4.5" fill="#FFFFFF"/>' +
+    '</svg>';
+
   function decorateLogo() {
     var img = document.querySelector('nav img[src*="logo-white"]');
     if (!img || img.parentNode.classList.contains('pc-logo-wrap')) return;
@@ -68,26 +74,27 @@
     wrap.className = 'pc-logo-wrap';
     img.parentNode.insertBefore(wrap, img);
     wrap.appendChild(img);
-    if (theme.kind === 'christmas') {
-      // Width is relative to the logo's height-based circle (the round seal on the left).
-      var hat = document.createElement('span');
-      hat.className = 'pc-hat';
-      hat.innerHTML = HAT_SVG;
-      wrap.appendChild(hat);
-      var size = function () {
-        var h = img.getBoundingClientRect().height || 36;
+    // Original SVG hats sized from the logo height and centered on the round seal.
+    var hat = document.createElement('span');
+    hat.className = 'pc-hat';
+    var xmas = theme.kind === 'christmas';
+    hat.innerHTML = xmas ? HAT_SVG : PARTY_SVG;
+    hat.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(hat);
+    var size = function () {
+      var h = img.getBoundingClientRect().height || 36;
+      if (xmas) {
         hat.style.width = (h * 0.95) + 'px';
-        hat.style.left = (-h * 0.08) + 'px';
-        hat.style.top = (-h * 0.6) + 'px';
-      };
-      if (img.complete) size(); else img.addEventListener('load', size);
-      window.addEventListener('resize', size);
-    } else {
-      var tag = document.createElement('span');
-      tag.className = 'pc-ny';
-      tag.textContent = theme.eve ? "Happy New Year's Eve!" : 'Happy New Year ' + theme.year + '!';
-      wrap.appendChild(tag);
-    }
+        hat.style.left = (h * 0.13) + 'px';
+        hat.style.top = (-h * 0.55) + 'px';
+      } else {
+        hat.style.width = (h * 0.85) + 'px';
+        hat.style.left = (h * 0.145) + 'px';
+        hat.style.top = (-h * 0.62) + 'px';
+      }
+    };
+    if (img.complete) size(); else img.addEventListener('load', size);
+    window.addEventListener('resize', size);
   }
 
   // ---- Canvas effects ----
