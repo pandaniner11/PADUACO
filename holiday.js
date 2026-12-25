@@ -40,7 +40,7 @@
   var css = '' +
     '.pc-logo-wrap{position:relative;display:inline-block;line-height:0}' +
     '.pc-hat{position:absolute;pointer-events:none;width:46%;max-width:none;left:-9%;top:-30%;' +
-      'transform:rotate(-18deg);transform-origin:50% 100%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}' +
+      'transform:rotate(-6deg);transform-origin:50% 100%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}' +
     '.pc-ny{position:absolute;pointer-events:none;right:-6px;top:-13px;transform:rotate(-5deg);' +
       'background:linear-gradient(135deg,#D9B53A,#B59410);color:#181818;font:700 10px/1 Georgia,"Times New Roman",serif;' +
       'letter-spacing:.04em;white-space:nowrap;padding:4px 8px;border-radius:999px;' +
@@ -77,8 +77,8 @@
       var size = function () {
         var h = img.getBoundingClientRect().height || 36;
         hat.style.width = (h * 0.95) + 'px';
-        hat.style.left = (-h * 0.08) + 'px';
-        hat.style.top = (-h * 0.6) + 'px';
+        hat.style.left = (h * 0.13) + 'px';
+        hat.style.top = (-h * 0.55) + 'px';
       };
       if (img.complete) size(); else img.addEventListener('load', size);
       window.addEventListener('resize', size);
