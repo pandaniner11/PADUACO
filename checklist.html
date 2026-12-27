@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKV22ZMCNZ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TKV22ZMCNZ');</script>
@@ -56,7 +56,7 @@ h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:520px){.row{grid-template-columns:1fr;gap:0}}
 label.f{display:block;margin-bottom:16px}
-label.f span{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:rgba(255,255,255,.88)}
+label.f>span{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:rgba(255,255,255,.88)}
 input[type=text],input[type=email],input[type=tel],input[type=number]{width:100%;font:inherit;font-size:16px;padding:15px 16px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;outline:none;transition:border .2s,box-shadow .2s,background .2s}
 input::placeholder{color:rgba(255,255,255,.4)}
 input:focus{border-color:var(--gold-hover);box-shadow:0 0 0 3px rgba(201,168,106,.25);background:rgba(255,255,255,.14)}
@@ -107,6 +107,9 @@ button{font:inherit;cursor:pointer;border:none}
 .alt.outline{display:flex;align-items:center;justify-content:center;min-height:52px;border:1px solid rgba(255,255,255,.3);border-radius:980px;text-decoration:none}
 .alt.outline:hover{background:rgba(255,255,255,.08)}
 .note{font-family:var(--sans);font-size:13px;color:rgba(255,255,255,.65);margin:-12px 0 18px}
+html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!important}
+.seg{display:inline-flex;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:3px;gap:2px}.seg button{font:600 14px/1 inherit;font-family:inherit;border:0;background:none;color:#fff;padding:8px 13px;border-radius:999px;cursor:pointer;opacity:.75;min-height:36px}.seg button[aria-pressed=true]{background:#B59410;color:#181818;opacity:1}.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:440px){.seg button{padding:7px 9px;font-size:13px;min-height:32px}nav img{height:28px!important}nav .btn-primary{padding:8px 12px!important;font-size:14px!important}.step-pill{font-size:11px!important;padding:6px 10px!important}}
 </style>
 </head>
 <body>
@@ -115,7 +118,7 @@ button{font:inherit;cursor:pointer;border:none}
 <div class="page">
   <nav class="nav">
     <a href="/" style="display:flex;align-items:center;"><img src="assets/logo-white.png" alt="Padua Co" style="height:32px;width:auto;"></a>
-    <span class="step-pill">Free download</span>
+    <div style="display:flex;align-items:center;gap:10px;"><div class="seg" role="group" aria-label="Language / Idioma"><button type="button" data-set="lang" data-v="en">EN</button><button type="button" data-set="lang" data-v="es">ES</button></div><span class="step-pill"><span data-l="en">Free download</span><span data-l="es">Descarga gratis</span></span></div>
   </nav>
 
 <section class="form-section">
@@ -123,36 +126,36 @@ button{font:inherit;cursor:pointer;border:none}
     <form class="card" id="get" novalidate>
 
       <section class="step on" data-step="1">
-        <div class="kick">Free Federal Retirement Checklist &middot; 2027</div>
-        <h2>Know every step before you retire.</h2>
-        <p class="sub">A plain-English checklist for FERS employees, from six months out to your first annuity payment.</p>
+        <div class="kick"><span data-l="en">Free Federal Retirement Checklist &middot; 2027</span><span data-l="es">Lista gratis de retiro federal &middot; 2027</span></div>
+        <h2><span data-l="en">Know every step before you retire.</span><span data-l="es">Conoce cada paso antes de retirarte.</span></h2>
+        <p class="sub"><span data-l="en">A plain-English checklist for FERS employees, from six months out to your first annuity payment.</span><span data-l="es">Una lista clara para empleados bajo FERS, desde seis meses antes hasta tu primer pago de anualidad. La lista está en inglés.</span></p>
         <ul class="inside">
-          <li>Your retirement date, MRA and how your pension is figured</li>
-          <li>Health, life insurance and survivor benefit rules to get right</li>
-          <li>Your TSP choices at retirement, with the 2027 limits</li>
-          <li>The OPM application, documents and who to call</li>
+          <li><span data-l="en">Your retirement date, MRA and how your pension is figured</span><span data-l="es">Tu fecha de retiro, tu edad mínima de retiro (MRA) y cómo se calcula tu pensión</span></li>
+          <li><span data-l="en">Health, life insurance and survivor benefit rules to get right</span><span data-l="es">Las reglas de plan médico, seguro de vida y beneficios para sobrevivientes</span></li>
+          <li><span data-l="en">Your TSP choices at retirement, with the 2027 limits</span><span data-l="es">Tus opciones del TSP al retirarte, con los límites de 2027</span></li>
+          <li><span data-l="en">The OPM application, documents and who to call</span><span data-l="es">La solicitud a OPM, los documentos y a quién llamar</span></li>
         </ul>
         <div class="row">
-          <label class="f"><span>First name</span><input type="text" name="firstname" autocomplete="given-name"><em class="msg">Enter your first name.</em></label>
-          <label class="f"><span>Email</span><input type="email" name="email" autocomplete="email"><em class="msg">Enter a valid email.</em></label>
+          <label class="f"><span><span data-l="en">First name</span><span data-l="es">Nombre</span></span><input type="text" name="firstname" autocomplete="given-name"><em class="msg"><span data-l="en">Enter your first name.</span><span data-l="es">Escribe tu nombre.</span></em></label>
+          <label class="f"><span><span data-l="en">Email</span><span data-l="es">Email</span></span><input type="email" name="email" autocomplete="email"><em class="msg"><span data-l="en">Enter a valid email.</span><span data-l="es">Escribe un email válido.</span></em></label>
         </div>
         <div class="consent-wrap" id="consentWrap">
-          <label class="consent"><input type="checkbox" name="consent"><span>Email me the checklist. I agree that Padua&nbsp;Co&nbsp;LLC may also email me about federal retirement planning and its free review. I can unsubscribe at any time. See the <a href="/disclaimer" target="_blank" rel="noopener">disclosures, privacy notice and terms</a>.</span></label>
+          <label class="consent"><input type="checkbox" name="consent"><span><span data-l="en">Email me the checklist. I agree that Padua&nbsp;Co&nbsp;LLC may also email me about federal retirement planning and its free review. I can unsubscribe at any time. See the <a href="/disclaimer" target="_blank" rel="noopener">disclosures, privacy notice and terms</a>.</span><span data-l="es">Envíenme la lista por email. Acepto que Padua&nbsp;Co&nbsp;LLC también me envíe emails sobre planificación de retiro federal y su revisión gratis. Me puedo dar de baja en cualquier momento. Ver las <a href="/disclaimer" target="_blank" rel="noopener">divulgaciones, aviso de privacidad y términos</a>.</span></span></label>
         </div>
-        <div class="actions"><button type="submit" class="btn" id="sendBtn">Get my free checklist <span class="arr">&rarr;</span></button></div>
+        <div class="actions"><button type="submit" class="btn" id="sendBtn"><span data-l="en">Get my free checklist</span><span data-l="es">Quiero mi lista gratis</span> <span class="arr">&rarr;</span></button></div>
       </section>
 
       <section class="step done" data-step="2">
         <div class="check"><svg width="28" height="28" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8.5 15 16 5"/></svg></div>
-        <h2>Your checklist is ready.</h2>
-        <p class="sub" id="doneSub">We also sent a copy to your email.</p>
-        <a class="btn" id="dl" href="/assets/retirement-checklist-2027.pdf" download>Download the checklist <span class="arr">&darr;</span></a>
-        <p class="note" style="margin:22px 0 10px">Want to see your own numbers?</p>
-        <a class="alt outline" href="/calculator">Run the retirement calculator</a>
-        <a class="alt" href="/review?checklist=1">Or book your free review</a>
+        <h2><span data-l="en">Your checklist is ready.</span><span data-l="es">Tu lista ya está disponible.</span></h2>
+        <p class="sub" id="doneSub"><span data-l="en">We also sent a copy to your email.</span><span data-l="es">También te enviamos una copia a tu email.</span></p>
+        <a class="btn" id="dl" href="/assets/retirement-checklist-2027.pdf" download><span data-l="en">Download the checklist</span><span data-l="es">Descarga la lista</span> <span class="arr">&darr;</span></a>
+        <p class="note" style="margin:22px 0 10px"><span data-l="en">Want to see your own numbers?</span><span data-l="es">¿Quieres ver tus propios números?</span></p>
+        <a class="alt outline" href="/calculator"><span data-l="en">Run the retirement calculator</span><span data-l="es">Usa la calculadora de retiro</span></a>
+        <a class="alt" href="/review?checklist=1"><span data-l="en">Or book your free review</span><span data-l="es">O pide tu revisión gratis</span></a>
       </section>
 
-      <p class="fine">Padua&nbsp;Co&nbsp;LLC is a private company, not a government agency, and is not affiliated with OPM or the Thrift Savings Plan. The checklist is general information, not individual advice. <a href="/disclaimer" target="_blank" rel="noopener" style="color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:3px;">Disclosures, Privacy &amp; Terms</a></p>
+      <p class="fine"><span data-l="en">Padua&nbsp;Co&nbsp;LLC is a private company, not a government agency, and is not affiliated with OPM or the Thrift Savings Plan. The checklist is general information, not individual advice.</span><span data-l="es">Padua&nbsp;Co&nbsp;LLC es una compañía privada, no una agencia del gobierno, y no está afiliada con OPM ni con el Thrift Savings Plan. La lista es información general, no un consejo individual.</span> <a href="/disclaimer" target="_blank" rel="noopener" style="color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:3px;"><span data-l="en">Disclosures, Privacy &amp; Terms</span><span data-l="es">Divulgaciones, privacidad y términos</span></a></p>
     </form>
   </div>
 </section>
@@ -213,13 +216,22 @@ f.addEventListener('submit', async e => {
     consent_to_contact: 'true', consent_text: consentWording()
   });
   gtag('event', 'checklist_requested', { sent_to_hubspot: !!sent });
-  if (!sent) document.getElementById('doneSub').textContent = 'Download it below and keep it handy.';
+  if (!sent) document.getElementById('doneSub').innerHTML = '<span data-l="en">Download it below and keep it handy.</span><span data-l="es">Descárgala aquí abajo y tenla a mano.</span>';
   document.querySelector('[data-step="1"]').classList.remove('on');
   document.querySelector('[data-step="2"]').classList.add('on');
   btn.disabled = false;
 });
 f.addEventListener('input', e => { e.target.closest('.bad')?.classList.remove('bad'); });
 document.getElementById('dl').addEventListener('click', () => gtag('event', 'checklist_downloaded'));
+</script>
+<script>
+(function(){var r=document.documentElement;
+function set(v){r.setAttribute('data-lang',v);r.lang=v;try{localStorage.setItem('pd-lang',v)}catch(e){}
+document.querySelectorAll('[data-set=lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});document.dispatchEvent(new CustomEvent('pd-lang',{detail:v}))}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-set=lang]');if(b)set(b.dataset.v)});
+var l=(navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en';
+try{l=localStorage.getItem('pd-lang')||l}catch(e){}
+set(l)})();
 </script>
 <script src="/holiday.js" defer></script>
 </body>

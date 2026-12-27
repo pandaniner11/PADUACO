@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKV22ZMCNZ"></script>
@@ -90,6 +90,9 @@ details[open] .body{max-height:300px;opacity:1}
 @media(max-width:480px){
   .review-grid-4{grid-template-columns:1fr!important}
 }
+html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!important}
+.seg{display:inline-flex;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:3px;gap:2px}.seg button{font:600 14px/1 inherit;font-family:inherit;border:0;background:none;color:#fff;padding:8px 13px;border-radius:999px;cursor:pointer;opacity:.75;min-height:36px}.seg button[aria-pressed=true]{background:#B59410;color:#181818;opacity:1}.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:440px){.seg button{padding:7px 9px;font-size:13px;min-height:32px}nav img{height:28px!important}nav .btn-primary{padding:8px 12px!important;font-size:14px!important}.step-pill{font-size:11px!important;padding:6px 10px!important}}
 </style>
 </head>
 <body>
@@ -101,10 +104,12 @@ details[open] .body{max-height:300px;opacity:1}
   <a href="/" style="display:flex;align-items:center;">
     <img src="assets/logo-white.png" alt="Padua Co" style="height:36px;width:auto;">
   </a>
+  <div style="display:flex;align-items:center;gap:10px;"><div class="seg" role="group" aria-label="Language / Idioma"><button type="button" data-set="lang" data-v="en">EN</button><button type="button" data-set="lang" data-v="es">ES</button></div>
   <a href="/review" class="btn-primary" style="font-size:15px;padding:10px 22px;box-shadow:none;">
-    Find out.
+    <span data-l="en">Find out.</span><span data-l="es">Descúbrelo.</span>
     <span style="font-size:15px;line-height:1;">→</span>
   </a>
+  </div>
 </nav>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
@@ -118,28 +123,28 @@ details[open] .body{max-height:300px;opacity:1}
 
   <div style="position:relative;z-index:1;width:100%;max-width:720px;padding:clamp(100px,14vh,160px) clamp(20px,5vw,48px) clamp(60px,8vh,100px);color:#fff;" class="fade-up">
     <h1 class="serif" style="font-weight:600;letter-spacing:-.025em;line-height:1.06;font-size:clamp(48px,7vw,96px);color:#fff;">
-      Can you <em style="font-style:italic;color:#FAF7EF;">Afford</em><br>to retire?
+      <span data-l="en">Can you <em style="font-style:italic;color:#FAF7EF;">Afford</em><br>to retire?</span><span data-l="es">¿Te <em style="font-style:italic;color:#FAF7EF;">alcanza</em><br>para retirarte?</span>
     </h1>
     <p class="serif" style="font-weight:600;letter-spacing:-.02em;line-height:1.1;font-size:clamp(32px,5vw,64px);color:#fff;margin-top:12px;">
-      Know before you do!
+      <span data-l="en">Know before you do!</span><span data-l="es">¡Sábelo antes de dar el paso!</span>
     </p>
 
     <div class="hero-buttons" style="display:flex;gap:14px;margin-top:clamp(28px,3.5vh,40px);flex-wrap:wrap;">
       <a href="/review" class="btn-primary">
-        Find out.
+        <span data-l="en">Find out.</span><span data-l="es">Descúbrelo.</span>
         <span style="font-size:18px;line-height:1;">→</span>
       </a>
       <a href="#how-it-works" class="btn-outline">
-        HOW IT WORKS
+        <span data-l="en">HOW IT WORKS</span><span data-l="es">CÓMO FUNCIONA</span>
       </a>
     </div>
     <a href="/checklist" style="display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#FAF7EF;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B59410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
-      Download your free retirement checklist
+      <span data-l="en">Download your free retirement checklist</span><span data-l="es">Descarga gratis tu lista de retiro</span>
     </a>
     <a href="/calculator" style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;margin-left:clamp(0px,2vw,18px);color:#FAF7EF;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B59410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/></svg>
-      Estimate your retirement income
+      <span data-l="en">Estimate your retirement income</span><span data-l="es">Calcula tu ingreso de retiro</span>
     </a>
 
   </div>
@@ -151,12 +156,12 @@ details[open] .body{max-height:300px;opacity:1}
 <nav class="benefit-bar" aria-label="Federal benefit programs">
     <div class="benefit-bar-inner">
       <a href="/fers">FERS</a>
-      <a href="/fehb">Medical plan</a>
-      <a href="/fegli">Life insurance</a>
+      <a href="/fehb"><span data-l="en">Medical plan</span><span data-l="es">Plan médico</span></a>
+      <a href="/fegli"><span data-l="en">Life insurance</span><span data-l="es">Seguro de vida</span></a>
       <a href="/tsp">TSP</a>
       <a href="/fsafeds">FSAFEDS</a>
       <a href="/fedvip">FEDVIP</a>
-      <a href="/calculator">Calculator</a>
+      <a href="/calculator"><span data-l="en">Calculator</span><span data-l="es">Calculadora</span></a>
     </div>
   </nav>
 
@@ -181,8 +186,8 @@ details[open] .body{max-height:300px;opacity:1}
 #tsp-ticker .tt-note{white-space:nowrap;color:#9A9A9A}
 </style>
 <div id="tsp-ticker" aria-label="TSP fund average annual returns">
-  <div class="tt-label">TSP Returns<small>Avg. per year, as of 12/31/2025</small></div>
-  <div class="tt-track"><div class="tt-belt"><div class="tt-item"><span class="tt-name">G Fund</span><span class="tt-ret"><small>5 yr</small> <span class="up">+3.48%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+2.76%</span></span></div><div class="tt-item"><span class="tt-name">F Fund</span><span class="tt-ret"><small>5 yr</small> <span class="down">-0.30%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+2.11%</span></span></div><div class="tt-item"><span class="tt-name">C Fund</span><span class="tt-ret"><small>5 yr</small> <span class="up">+14.39%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+14.79%</span></span></div><div class="tt-item"><span class="tt-name">S Fund</span><span class="tt-ret"><small>5 yr</small> <span class="up">+6.24%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+11.04%</span></span></div><div class="tt-item"><span class="tt-name">I Fund</span><span class="tt-ret"><small>5 yr</small> <span class="up">+9.41%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+8.70%</span></span></div><div class="tt-item"><span class="tt-name">L Income</span><span class="tt-ret"><small>5 yr</small> <span class="up">+5.59%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+5.11%</span></span></div><div class="tt-item"><span class="tt-name">L 2030</span><span class="tt-ret"><small>5 yr</small> <span class="up">+8.42%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+8.77%</span></span></div><div class="tt-item"><span class="tt-name">L 2035</span><span class="tt-ret"><small>5 yr</small> <span class="up">+8.85%</span></span><span class="tt-ret"><small>10 yr</small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2040</span><span class="tt-ret"><small>5 yr</small> <span class="up">+9.28%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+9.82%</span></span></div><div class="tt-item"><span class="tt-name">L 2045</span><span class="tt-ret"><small>5 yr</small> <span class="up">+9.62%</span></span><span class="tt-ret"><small>10 yr</small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2050</span><span class="tt-ret"><small>5 yr</small> <span class="up">+9.99%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+10.71%</span></span></div><div class="tt-item"><span class="tt-name">L 2055</span><span class="tt-ret"><small>5 yr</small> <span class="up">+11.54%</span></span><span class="tt-ret"><small>10 yr</small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2060</span><span class="tt-ret"><small>5 yr</small> <span class="up">+11.54%</span></span><span class="tt-ret"><small>10 yr</small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2065</span><span class="tt-ret"><small>5 yr</small> <span class="up">+11.53%</span></span><span class="tt-ret"><small>10 yr</small> <span class="flat">N/A</span></span></div><div class="tt-item tt-note">Source: tsp.gov · Past performance does not guarantee future results</div><span aria-hidden="true" style="display:contents"><div class="tt-item"><span class="tt-name">G Fund</span><span class="tt-ret"><small>5 yr</small> <span class="up">+3.48%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+2.76%</span></span></div><div class="tt-item"><span class="tt-name">F Fund</span><span class="tt-ret"><small>5 yr</small> <span class="down">-0.30%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+2.11%</span></span></div><div class="tt-item"><span class="tt-name">C Fund</span><span class="tt-ret"><small>5 yr</small> <span class="up">+14.39%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+14.79%</span></span></div><div class="tt-item"><span class="tt-name">S Fund</span><span class="tt-ret"><small>5 yr</small> <span class="up">+6.24%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+11.04%</span></span></div><div class="tt-item"><span class="tt-name">I Fund</span><span class="tt-ret"><small>5 yr</small> <span class="up">+9.41%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+8.70%</span></span></div><div class="tt-item"><span class="tt-name">L Income</span><span class="tt-ret"><small>5 yr</small> <span class="up">+5.59%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+5.11%</span></span></div><div class="tt-item"><span class="tt-name">L 2030</span><span class="tt-ret"><small>5 yr</small> <span class="up">+8.42%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+8.77%</span></span></div><div class="tt-item"><span class="tt-name">L 2035</span><span class="tt-ret"><small>5 yr</small> <span class="up">+8.85%</span></span><span class="tt-ret"><small>10 yr</small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2040</span><span class="tt-ret"><small>5 yr</small> <span class="up">+9.28%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+9.82%</span></span></div><div class="tt-item"><span class="tt-name">L 2045</span><span class="tt-ret"><small>5 yr</small> <span class="up">+9.62%</span></span><span class="tt-ret"><small>10 yr</small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2050</span><span class="tt-ret"><small>5 yr</small> <span class="up">+9.99%</span></span><span class="tt-ret"><small>10 yr</small> <span class="up">+10.71%</span></span></div><div class="tt-item"><span class="tt-name">L 2055</span><span class="tt-ret"><small>5 yr</small> <span class="up">+11.54%</span></span><span class="tt-ret"><small>10 yr</small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2060</span><span class="tt-ret"><small>5 yr</small> <span class="up">+11.54%</span></span><span class="tt-ret"><small>10 yr</small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2065</span><span class="tt-ret"><small>5 yr</small> <span class="up">+11.53%</span></span><span class="tt-ret"><small>10 yr</small> <span class="flat">N/A</span></span></div><div class="tt-item tt-note">Source: tsp.gov · Past performance does not guarantee future results</div></span></div></div>
+  <div class="tt-label"><span data-l="en">TSP Returns</span><span data-l="es">Rendimientos del TSP</span><small><span data-l="en">Avg. per year, as of 12/31/2025</span><span data-l="es">Promedio anual, al 31/12/2025</span></small></div>
+  <div class="tt-track"><div class="tt-belt"><div class="tt-item"><span class="tt-name">G Fund</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+3.48%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+2.76%</span></span></div><div class="tt-item"><span class="tt-name">F Fund</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="down">-0.30%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+2.11%</span></span></div><div class="tt-item"><span class="tt-name">C Fund</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+14.39%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+14.79%</span></span></div><div class="tt-item"><span class="tt-name">S Fund</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+6.24%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+11.04%</span></span></div><div class="tt-item"><span class="tt-name">I Fund</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+9.41%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+8.70%</span></span></div><div class="tt-item"><span class="tt-name">L Income</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+5.59%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+5.11%</span></span></div><div class="tt-item"><span class="tt-name">L 2030</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+8.42%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+8.77%</span></span></div><div class="tt-item"><span class="tt-name">L 2035</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+8.85%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2040</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+9.28%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+9.82%</span></span></div><div class="tt-item"><span class="tt-name">L 2045</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+9.62%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2050</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+9.99%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+10.71%</span></span></div><div class="tt-item"><span class="tt-name">L 2055</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+11.54%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2060</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+11.54%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2065</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+11.53%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="flat">N/A</span></span></div><div class="tt-item tt-note"><span data-l="en">Source: tsp.gov · Past performance does not guarantee future results</span><span data-l="es">Fuente: tsp.gov · Los rendimientos pasados no garantizan resultados futuros</span></div><span aria-hidden="true" style="display:contents"><div class="tt-item"><span class="tt-name">G Fund</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+3.48%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+2.76%</span></span></div><div class="tt-item"><span class="tt-name">F Fund</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="down">-0.30%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+2.11%</span></span></div><div class="tt-item"><span class="tt-name">C Fund</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+14.39%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+14.79%</span></span></div><div class="tt-item"><span class="tt-name">S Fund</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+6.24%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+11.04%</span></span></div><div class="tt-item"><span class="tt-name">I Fund</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+9.41%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+8.70%</span></span></div><div class="tt-item"><span class="tt-name">L Income</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+5.59%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+5.11%</span></span></div><div class="tt-item"><span class="tt-name">L 2030</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+8.42%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+8.77%</span></span></div><div class="tt-item"><span class="tt-name">L 2035</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+8.85%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2040</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+9.28%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+9.82%</span></span></div><div class="tt-item"><span class="tt-name">L 2045</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+9.62%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2050</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+9.99%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="up">+10.71%</span></span></div><div class="tt-item"><span class="tt-name">L 2055</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+11.54%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2060</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+11.54%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="flat">N/A</span></span></div><div class="tt-item"><span class="tt-name">L 2065</span><span class="tt-ret"><small><span data-l="en">5 yr</span><span data-l="es">5 años</span></small> <span class="up">+11.53%</span></span><span class="tt-ret"><small><span data-l="en">10 yr</span><span data-l="es">10 años</span></small> <span class="flat">N/A</span></span></div><div class="tt-item tt-note"><span data-l="en">Source: tsp.gov · Past performance does not guarantee future results</span><span data-l="es">Fuente: tsp.gov · Los rendimientos pasados no garantizan resultados futuros</span></div></span></div></div>
 </div>
 
 
@@ -191,7 +196,7 @@ details[open] .body{max-height:300px;opacity:1}
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="how-it-works" style="background:#FAF7EF;color:#181818;padding:clamp(28px,4vh,44px) clamp(20px,5vw,48px);">
   <div style="max-width:1100px;margin:0 auto;text-align:center;">
-    <div class="label" style="color:#181818;margin-bottom:clamp(20px,3vh,28px);font-size:32px;">How it works</div>
+    <div class="label" style="color:#181818;margin-bottom:clamp(20px,3vh,28px);font-size:32px;"><span data-l="en">How it works</span><span data-l="es">Cómo funciona</span></div>
 
     <div class="how-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,40px);text-align:center;">
 
@@ -199,30 +204,30 @@ details[open] .body{max-height:300px;opacity:1}
         <div style="width:64px;height:64px;border-radius:50%;background:#181818;display:grid;place-items:center;">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B59410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
         </div>
-        <h3 style="font-weight:600;font-size:20px;letter-spacing:-.01em;">Answer a Few Questions</h3>
-        <p style="font-size:15px;line-height:1.6;color:#585858;max-width:32ch;">Tell us a little about yourself answering the questionnaire.</p>
+        <h3 style="font-weight:600;font-size:20px;letter-spacing:-.01em;"><span data-l="en">Answer a Few Questions</span><span data-l="es">Contesta unas preguntas</span></h3>
+        <p style="font-size:15px;line-height:1.6;color:#585858;max-width:32ch;"><span data-l="en">Tell us a little about yourself answering the questionnaire.</span><span data-l="es">Cuéntanos un poco de ti en el cuestionario.</span></p>
       </div>
 
       <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
         <div style="width:64px;height:64px;border-radius:50%;background:#181818;display:grid;place-items:center;">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B59410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
         </div>
-        <h3 style="font-weight:600;font-size:20px;letter-spacing:-.01em;">Get Matched</h3>
-        <p style="font-size:15px;line-height:1.6;color:#585858;max-width:32ch;">We introduce you to one company we have vetted and trained &mdash; only after you approve it.</p>
+        <h3 style="font-weight:600;font-size:20px;letter-spacing:-.01em;"><span data-l="en">Get Matched</span><span data-l="es">Te conectamos</span></h3>
+        <p style="font-size:15px;line-height:1.6;color:#585858;max-width:32ch;"><span data-l="en">We introduce you to one company we have vetted and trained &mdash; only after you approve it.</span><span data-l="es">Te presentamos a una compañía que hemos evaluado y entrenado, solo después de que tú lo apruebes.</span></p>
       </div>
 
       <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
         <div style="width:64px;height:64px;border-radius:50%;background:#181818;display:grid;place-items:center;">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B59410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </div>
-        <h3 style="font-weight:600;font-size:20px;letter-spacing:-.01em;">Get the Answer</h3>
-        <p style="font-size:15px;line-height:1.6;color:#585858;max-width:32ch;">A specialist from that company calls you to walk through your situation and answer the big question: Can You Afford to Retire?</p>
+        <h3 style="font-weight:600;font-size:20px;letter-spacing:-.01em;"><span data-l="en">Get the Answer</span><span data-l="es">Recibe la respuesta</span></h3>
+        <p style="font-size:15px;line-height:1.6;color:#585858;max-width:32ch;"><span data-l="en">A specialist from that company calls you to walk through your situation and answer the big question: Can You Afford to Retire?</span><span data-l="es">Un especialista de esa compañía te llama para repasar tu caso y contestar la gran pregunta: ¿Te alcanza para retirarte?</span></p>
       </div>
 
     </div>
 
     <a href="/review" class="btn-primary" style="margin-top:clamp(20px,3vh,28px);">
-      Find out.
+      <span data-l="en">Find out.</span><span data-l="es">Descúbrelo.</span>
       <span style="font-size:15px;line-height:1;">→</span>
     </a>
   </div>
@@ -234,12 +239,12 @@ details[open] .body{max-height:300px;opacity:1}
 <section style="background:#181818;color:#fff;" class="section-pad">
   <div style="max-width:1100px;margin:0 auto;">
     <div style="text-align:center;">
-      <div class="label" style="color:#B59410;margin-bottom:12px;">Your Federal Retirement Review</div>
+      <div class="label" style="color:#B59410;margin-bottom:12px;"><span data-l="en">Your Federal Retirement Review</span><span data-l="es">Tu revisión de retiro federal</span></div>
       <h2 style="font-weight:600;letter-spacing:-.02em;line-height:1.08;font-size:32px;color:#fff;margin:0 auto clamp(24px,3vh,36px);">
-        Know your numbers, know your future!
+        <span data-l="en">Know your numbers, know your future!</span><span data-l="es">¡Conoce tus números, conoce tu futuro!</span>
       </h2>
     </div>
-    <p style="text-align:center;font-size:15px;line-height:1.7;color:rgba(255,255,255,.75);max-width:80ch;margin:0 auto;">Knowing your retirement number helps you understand how much income you'll need to cover your expenses and support your lifestyle. Before you choose your retirement date, compare your expected income with your spending so you can identify potential gaps and make informed decisions about what comes next.</p>
+    <p style="text-align:center;font-size:15px;line-height:1.7;color:rgba(255,255,255,.75);max-width:80ch;margin:0 auto;"><span data-l="en">Knowing your retirement number helps you understand how much income you'll need to cover your expenses and support your lifestyle. Before you choose your retirement date, compare your expected income with your spending so you can identify potential gaps and make informed decisions about what comes next.</span><span data-l="es">Saber tu número de retiro te ayuda a entender cuánto ingreso vas a necesitar para cubrir tus gastos y tu estilo de vida. Antes de escoger tu fecha de retiro, compara el ingreso que esperas con lo que gastas para ver si te falta algo y decidir con información qué hacer después.</span></p>
   </div>
 </section>
 
@@ -322,12 +327,12 @@ details[open] .body{max-height:300px;opacity:1}
 
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px clamp(18px,3vw,34px);margin-top:clamp(16px,2vh,24px);">
       <a href="https://www.trustpilot.com/review/paduaco.com" style="display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#6B6B6B;letter-spacing:.02em;text-decoration:none;">
-        Read all reviews on Trustpilot
+        <span data-l="en">Read all reviews on Trustpilot</span><span data-l="es">Lee todas las reseñas en Trustpilot</span>
         <span style="font-size:15px;line-height:1;">→</span>
       </a>
       <span aria-hidden="true" style="color:#9A9A9A;font-size:15px;">·</span>
       <a href="https://www.trustpilot.com/evaluate/paduaco.com" style="display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#6B6B6B;letter-spacing:.02em;text-decoration:none;">
-        Leave us a review on Trustpilot
+        <span data-l="en">Leave us a review on Trustpilot</span><span data-l="es">Déjanos una reseña en Trustpilot</span>
         <span style="font-size:15px;line-height:1;">→</span>
       </a>
     </div>
@@ -338,8 +343,8 @@ details[open] .body{max-height:300px;opacity:1}
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="disclosures" style="background:#181818;color:rgba(255,255,255,.55);padding:clamp(36px,5vh,56px) clamp(20px,5vw,48px);border-top:1px solid rgba(250,247,239,.08);">
   <div style="max-width:1100px;margin:0 auto;">
-    <p style="font-size:13px;line-height:1.65;margin:0;max-width:80ch;">Padua Co LLC is a private company &mdash; <strong style="color:rgba(255,255,255,.78);font-weight:600;">not a government agency</strong> &mdash; and is not affiliated with OPM, the Thrift Savings Plan, or any federal agency. The review is free to you, and PaduaCo is compensated through a third party when you engage a participating company, so PaduaCo has a financial interest in those introductions. Nothing here is individualized investment, financial, legal, or tax advice.</p>
-    <p style="margin-top:22px;"><a href="/disclaimer" style="display:inline-flex;align-items:center;gap:8px;color:#B59410;font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:4px;">Read the full disclosures, privacy notice and terms <span aria-hidden="true">&rarr;</span></a></p>
+    <p style="font-size:13px;line-height:1.65;margin:0;max-width:80ch;"><span data-l="en">Padua Co LLC is a private company &mdash; <strong style="color:rgba(255,255,255,.78);font-weight:600;">not a government agency</strong> &mdash; and is not affiliated with OPM, the Thrift Savings Plan, or any federal agency. The review is free to you, and PaduaCo is compensated through a third party when you engage a participating company, so PaduaCo has a financial interest in those introductions. Nothing here is individualized investment, financial, legal, or tax advice.</span><span data-l="es">Padua Co LLC es una compañía privada &mdash; <strong style="color:rgba(255,255,255,.78);font-weight:600;">no es una agencia del gobierno</strong> &mdash; y no está afiliada con OPM, el Thrift Savings Plan ni ninguna agencia federal. La revisión es gratis para ti, y PaduaCo recibe compensación de un tercero cuando contratas a una compañía participante, así que PaduaCo tiene un interés económico en esas presentaciones. Nada aquí es consejo individual de inversiones, finanzas, legal ni de impuestos.</span></p>
+    <p style="margin-top:22px;"><a href="/disclaimer" style="display:inline-flex;align-items:center;gap:8px;color:#B59410;font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:4px;"><span data-l="en">Read the full disclosures, privacy notice and terms</span><span data-l="es">Lee las divulgaciones, el aviso de privacidad y los términos completos (en inglés)</span> <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
@@ -350,9 +355,9 @@ details[open] .body{max-height:300px;opacity:1}
   <div style="max-width:740px;margin:0 auto;">
 
     <div style="text-align:center;margin-bottom:clamp(28px,4vh,44px);">
-      <div class="label" style="color:#B59410;">Questions</div>
+      <div class="label" style="color:#B59410;"><span data-l="en">Questions</span><span data-l="es">Preguntas</span></div>
       <h2 style="font-weight:600;letter-spacing:-.02em;line-height:1.08;font-size:32px;color:#fff;margin-top:8px;">
-        Frequently <em style="font-style:italic;color:#FAF7EF;">asked</em>.
+        <span data-l="en">Frequently <em style="font-style:italic;color:#FAF7EF;">asked</em>.</span><span data-l="es">Preguntas <em style="font-style:italic;color:#FAF7EF;">frecuentes</em>.</span>
       </h2>
     </div>
 
@@ -360,62 +365,62 @@ details[open] .body{max-height:300px;opacity:1}
 
       <details style="border-top:1px solid rgba(255,255,255,.14);">
         <summary style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:20px 4px;">
-          <span style="font-size:20px;font-weight:600;color:#fff;line-height:1.3;">Is this really free?</span>
+          <span style="font-size:20px;font-weight:600;color:#fff;line-height:1.3;"><span data-l="en">Is this really free?</span><span data-l="es">¿De verdad es gratis?</span></span>
           <span class="chevron" style="flex:none;font-size:20px;color:#B59410;line-height:1;margin-top:4px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </span>
         </summary>
-        <div class="body"><p style="margin:0 0 18px;padding:0 4px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.75);max-width:60ch;">The review costs you nothing and carries no obligation. Here is how it is paid for: if you go on to work with one of the companies we introduce you to, Padua&nbsp;Co receives compensation through a third party. Never from you. We want you to know that before you book, not after.</p></div>
+        <div class="body"><p style="margin:0 0 18px;padding:0 4px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.75);max-width:60ch;"><span data-l="en">The review costs you nothing and carries no obligation. Here is how it is paid for: if you go on to work with one of the companies we introduce you to, Padua&nbsp;Co receives compensation through a third party. Never from you. We want you to know that before you book, not after.</span><span data-l="es">La revisión no te cuesta nada y no te obliga a nada. Así se paga: si decides trabajar con una de las compañías que te presentamos, Padua&nbsp;Co recibe compensación de un tercero. Nunca de ti. Queremos que lo sepas antes de hacer tu cita, no después.</span></p></div>
       </details>
 
       <details style="border-top:1px solid rgba(255,255,255,.14);">
         <summary style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:20px 4px;">
-          <span style="font-size:20px;font-weight:600;color:#fff;line-height:1.3;">Is there a minimum age or TSP balance?</span>
+          <span style="font-size:20px;font-weight:600;color:#fff;line-height:1.3;"><span data-l="en">Is there a minimum age or TSP balance?</span><span data-l="es">¿Hay una edad o un balance mínimo en el TSP?</span></span>
           <span class="chevron" style="flex:none;font-size:20px;color:#B59410;line-height:1;margin-top:4px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </span>
         </summary>
-        <div class="body"><p style="margin:0 0 18px;padding:0 4px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.75);max-width:60ch;">The full review call is built for people with roughly $75K or more in their TSP who are within reach of FERS retirement eligibility. If you are younger or earlier in your career, the <a href="/checklist" style="color:#FAF7EF;text-decoration:underline;text-underline-offset:3px;">free retirement checklist</a> is still yours to download &mdash; the moves you make in your 40s compound the most.</p></div>
+        <div class="body"><p style="margin:0 0 18px;padding:0 4px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.75);max-width:60ch;"><span data-l="en">The full review call is built for people with roughly $75K or more in their TSP who are within reach of FERS retirement eligibility. If you are younger or earlier in your career, the <a href="/checklist" style="color:#FAF7EF;text-decoration:underline;text-underline-offset:3px;">free retirement checklist</a> is still yours to download &mdash; the moves you make in your 40s compound the most.</span><span data-l="es">La llamada completa es para personas con unos $75K o más en su TSP que están cerca de ser elegibles para retirarse bajo FERS. Si eres más joven o estás empezando tu carrera, la <a href="/checklist" style="color:#FAF7EF;text-decoration:underline;text-underline-offset:3px;">lista de retiro gratis</a> sigue siendo tuya para descargar. Lo que hagas en tus 40 es lo que más crece con el tiempo.</span></p></div>
       </details>
 
       <details style="border-top:1px solid rgba(255,255,255,.14);">
         <summary style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:20px 4px;">
-          <span style="font-size:20px;font-weight:600;color:#fff;line-height:1.3;">Will you try to sell me something?</span>
+          <span style="font-size:20px;font-weight:600;color:#fff;line-height:1.3;"><span data-l="en">Will you try to sell me something?</span><span data-l="es">¿Me van a tratar de vender algo?</span></span>
           <span class="chevron" style="flex:none;font-size:20px;color:#B59410;line-height:1;margin-top:4px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </span>
         </summary>
-        <div class="body"><p style="margin:0 0 18px;padding:0 4px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.75);max-width:60ch;">The review call is a review, not a sales appointment. If afterwards you want help putting something in place, we introduce you to a company we have vetted &mdash; and you should know Padua&nbsp;Co is compensated through a third party if you engage them. Read that company's own fees and disclosures before you decide. Walking away costs you nothing.</p></div>
+        <div class="body"><p style="margin:0 0 18px;padding:0 4px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.75);max-width:60ch;"><span data-l="en">The review call is a review, not a sales appointment. If afterwards you want help putting something in place, we introduce you to a company we have vetted &mdash; and you should know Padua&nbsp;Co is compensated through a third party if you engage them. Read that company's own fees and disclosures before you decide. Walking away costs you nothing.</span><span data-l="es">La llamada es una revisión, no una cita de ventas. Si después quieres ayuda para poner algo en marcha, te presentamos a una compañía que hemos evaluado, y debes saber que Padua&nbsp;Co recibe compensación de un tercero si la contratas. Lee los cargos y divulgaciones de esa compañía antes de decidir. Irte no te cuesta nada.</span></p></div>
       </details>
 
       <details style="border-top:1px solid rgba(255,255,255,.14);">
         <summary style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:20px 4px;">
-          <span style="font-size:20px;font-weight:600;color:#fff;line-height:1.3;">What should I bring to the call?</span>
+          <span style="font-size:20px;font-weight:600;color:#fff;line-height:1.3;"><span data-l="en">What should I bring to the call?</span><span data-l="es">¿Qué debo tener a mano para la llamada?</span></span>
           <span class="chevron" style="flex:none;font-size:20px;color:#B59410;line-height:1;margin-top:4px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </span>
         </summary>
-        <div class="body"><p style="margin:0 0 18px;padding:0 4px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.75);max-width:60ch;">Your most recent SF-50 and TSP balance if you have them handy. If you don't — come anyway. We can still map the big picture from what you remember.</p></div>
+        <div class="body"><p style="margin:0 0 18px;padding:0 4px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.75);max-width:60ch;"><span data-l="en">Your most recent SF-50 and TSP balance if you have them handy. If you don't — come anyway. We can still map the big picture from what you remember.</span><span data-l="es">Tu SF-50 más reciente y el balance de tu TSP, si los tienes a mano. Si no, ven de todas formas. Podemos ver el cuadro completo con lo que recuerdes.</span></p></div>
       </details>
 
       <details style="border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);">
         <summary style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:20px 4px;">
-          <span style="font-size:20px;font-weight:600;color:#fff;line-height:1.3;">Who reviews me?</span>
+          <span style="font-size:20px;font-weight:600;color:#fff;line-height:1.3;"><span data-l="en">Who reviews me?</span><span data-l="es">¿Quién hace mi revisión?</span></span>
           <span class="chevron" style="flex:none;font-size:20px;color:#B59410;line-height:1;margin-top:4px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </span>
         </summary>
-        <div class="body"><p style="margin:0 0 18px;padding:0 4px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.75);max-width:60ch;">A specialist from a company Padua&nbsp;Co has vetted and trained. That specialist works for their own company, not for Padua&nbsp;Co. Padua&nbsp;Co's training is led by a former federal HR specialist with more than a decade of federal service.</p></div>
+        <div class="body"><p style="margin:0 0 18px;padding:0 4px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.75);max-width:60ch;"><span data-l="en">A specialist from a company Padua&nbsp;Co has vetted and trained. That specialist works for their own company, not for Padua&nbsp;Co. Padua&nbsp;Co's training is led by a former federal HR specialist with more than a decade of federal service.</span><span data-l="es">Un especialista de una compañía que Padua&nbsp;Co ha evaluado y entrenado. Ese especialista trabaja para su propia compañía, no para Padua&nbsp;Co. El entrenamiento de Padua&nbsp;Co lo dirige un ex especialista federal de recursos humanos con más de una década de servicio federal.</span></p></div>
       </details>
 
     </div>
 
     <div style="text-align:center;margin-top:clamp(32px,4vh,44px);">
       <p style="font-style:italic;font-weight:400;font-size:20px;line-height:1.45;color:rgba(255,255,255,.75);margin-bottom:20px;">
-        Still have a question? Bring it to the <span style="color:#FAF7EF;">call</span>, or send an email to <a href="mailto:paduaco@outlook.com" style="color:#FAF7EF;text-decoration:underline;text-underline-offset:4px;">paduaco@outlook.com</a>.
+        <span data-l="en">Still have a question? Bring it to the <span style="color:#FAF7EF;">call</span>, or send an email to <a href="mailto:paduaco@outlook.com" style="color:#FAF7EF;text-decoration:underline;text-underline-offset:4px;">paduaco@outlook.com</a>.</span><span data-l="es">¿Todavía tienes una pregunta? Tráela a la <span style="color:#FAF7EF;">llamada</span>, o escribe a <a href="mailto:paduaco@outlook.com" style="color:#FAF7EF;text-decoration:underline;text-underline-offset:4px;">paduaco@outlook.com</a>.</span>
       </p>
       <a href="/review" class="btn-primary" style="background:#FAF7EF;color:#181818;">
-        Find out.
+        <span data-l="en">Find out.</span><span data-l="es">Descúbrelo.</span>
         <span style="font-size:15px;line-height:1;">→</span>
       </a>
     </div>
@@ -442,12 +447,21 @@ details[open] .body{max-height:300px;opacity:1}
     <div style="width:60px;height:1px;background:rgba(250,247,239,.15);"></div>
 
     <div style="font-size:15px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.4);">
-      © 2011 Padua Co · All rights reserved
+      © 2011 Padua Co · <span data-l="en">All rights reserved</span><span data-l="es">Todos los derechos reservados</span>
     </div>
 
   </div>
 </footer>
 
+<script>
+(function(){var r=document.documentElement;
+function set(v){r.setAttribute('data-lang',v);r.lang=v;try{localStorage.setItem('pd-lang',v)}catch(e){}
+document.querySelectorAll('[data-set=lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});document.dispatchEvent(new CustomEvent('pd-lang',{detail:v}))}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-set=lang]');if(b)set(b.dataset.v)});
+var l=(navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en';
+try{l=localStorage.getItem('pd-lang')||l}catch(e){}
+set(l)})();
+</script>
 <script src="/holiday.js" defer></script>
 </body>
 </html>
