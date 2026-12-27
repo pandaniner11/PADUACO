@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKV22ZMCNZ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TKV22ZMCNZ');</script>
@@ -56,7 +56,7 @@ h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:520px){.row{grid-template-columns:1fr;gap:0}}
 label.f{display:block;margin-bottom:16px}
-label.f span{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:rgba(255,255,255,.88)}
+label.f>span{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:rgba(255,255,255,.88)}
 input[type=text],input[type=email],input[type=tel],input[type=number]{width:100%;font:inherit;font-size:16px;padding:15px 16px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;outline:none;transition:border .2s,box-shadow .2s,background .2s}
 input::placeholder{color:rgba(255,255,255,.4)}
 input:focus{border-color:var(--gold-hover);box-shadow:0 0 0 3px rgba(201,168,106,.25);background:rgba(255,255,255,.14)}
@@ -99,6 +99,9 @@ button{font:inherit;cursor:pointer;border:none}
 [hidden]{display:none!important}
 
 @media(max-width:680px){.nav{padding:18px 20px}.form-section{padding:8px 16px 40px}}
+html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!important}
+.seg{display:inline-flex;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:3px;gap:2px}.seg button{font:600 14px/1 inherit;font-family:inherit;border:0;background:none;color:#fff;padding:8px 13px;border-radius:999px;cursor:pointer;opacity:.75;min-height:36px}.seg button[aria-pressed=true]{background:#B59410;color:#181818;opacity:1}.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:440px){.seg button{padding:7px 9px;font-size:13px;min-height:32px}nav img{height:28px!important}nav .btn-primary{padding:8px 12px!important;font-size:14px!important}.step-pill{font-size:11px!important;padding:6px 10px!important}}
 </style>
 </head>
 <body>
@@ -107,7 +110,7 @@ button{font:inherit;cursor:pointer;border:none}
 <div class="page">
   <nav class="nav">
     <a href="/" style="display:flex;align-items:center;"><img src="assets/logo-white.png" alt="Padua Co" style="height:32px;width:auto;"></a>
-    <span class="step-pill" id="stepPill">Step 1 of 4</span>
+    <div style="display:flex;align-items:center;gap:10px;"><div class="seg" role="group" aria-label="Language / Idioma"><button type="button" data-set="lang" data-v="en">EN</button><button type="button" data-set="lang" data-v="es">ES</button></div><span class="step-pill" id="stepPill"><span data-l="en">Step 1 of 4</span><span data-l="es">Paso 1 de 4</span></span></div>
   </nav>
 
 <!-- ===== FORM ===== -->
@@ -117,77 +120,77 @@ button{font:inherit;cursor:pointer;border:none}
       <div class="bar"><i id="barFill"></i></div>
       <!-- STEP 1: Contact -->
       <section class="step on" data-step="1">
-        <div class="kick">Free Padua Co Retirement Review</div>
-        <h2>Let's start with you.</h2>
-        <p class="sub">Takes under a minute. No pitch, just clarity.</p>
-        <p style="font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.6);margin:-14px 0 24px;">Padua&nbsp;Co&nbsp;LLC is a private company, not a government agency, and is not affiliated with OPM or the Thrift Savings Plan.</p>
+        <div class="kick"><span data-l="en">Free Padua Co Retirement Review</span><span data-l="es">Revisión de retiro gratis de Padua Co</span></div>
+        <h2><span data-l="en">Let's start with you.</span><span data-l="es">Empecemos por ti.</span></h2>
+        <p class="sub"><span data-l="en">Takes under a minute. No pitch, just clarity.</span><span data-l="es">Toma menos de un minuto. Sin presión de ventas, solo claridad.</span></p>
+        <p style="font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.6);margin:-14px 0 24px;"><span data-l="en">Padua&nbsp;Co&nbsp;LLC is a private company, not a government agency, and is not affiliated with OPM or the Thrift Savings Plan.</span><span data-l="es">Padua&nbsp;Co&nbsp;LLC es una compañía privada, no una agencia del gobierno, y no está afiliada con OPM ni con el Thrift Savings Plan.</span></p>
         <div class="row">
-          <label class="f"><span>First name</span><input type="text" name="firstname" autocomplete="given-name" required><em class="msg">Enter your first name.</em></label>
-          <label class="f"><span>Last name</span><input type="text" name="lastname" autocomplete="family-name" required><em class="msg">Enter your last name.</em></label>
+          <label class="f"><span><span data-l="en">First name</span><span data-l="es">Nombre</span></span><input type="text" name="firstname" autocomplete="given-name" required><em class="msg"><span data-l="en">Enter your first name.</span><span data-l="es">Escribe tu nombre.</span></em></label>
+          <label class="f"><span><span data-l="en">Last name</span><span data-l="es">Apellido</span></span><input type="text" name="lastname" autocomplete="family-name" required><em class="msg"><span data-l="en">Enter your last name.</span><span data-l="es">Escribe tu apellido.</span></em></label>
         </div>
-        <label class="f"><span>Phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required><em class="msg">Enter a valid phone number.</em></label>
-        <label class="f"><span>Email</span><input type="email" name="email" autocomplete="email" required><em class="msg">Enter a valid email.</em></label>
+        <label class="f"><span><span data-l="en">Phone</span><span data-l="es">Teléfono</span></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required><em class="msg"><span data-l="en">Enter a valid phone number.</span><span data-l="es">Escribe un teléfono válido.</span></em></label>
+        <label class="f"><span><span data-l="en">Email</span><span data-l="es">Email</span></span><input type="email" name="email" autocomplete="email" required><em class="msg"><span data-l="en">Enter a valid email.</span><span data-l="es">Escribe un email válido.</span></em></label>
         <div class="f consent-wrap">
           <label class="consent">
             <input type="checkbox" name="consent">
-            <span>I agree that <strong>Padua&nbsp;Co&nbsp;LLC</strong> &mdash; and, only after I approve an introduction, <strong>one participating company</strong> &mdash; may contact me at the phone number and email above about my retirement review, including by <strong>calls and text messages that may be autodialed or use a prerecorded or artificial voice</strong>. Consent is not a condition of receiving the review or of any purchase. Message and data rates may apply and message frequency varies. I can opt out at any time by replying STOP to a text, saying so on a call, or emailing <a href="mailto:paduaco@outlook.com">paduaco@outlook.com</a>. See the <a href="/disclaimer" target="_blank" rel="noopener">disclosures, privacy notice and terms</a>.</span>
+            <span><span data-l="en">I agree that <strong>Padua&nbsp;Co&nbsp;LLC</strong> &mdash; and, only after I approve an introduction, <strong>one participating company</strong> &mdash; may contact me at the phone number and email above about my retirement review, including by <strong>calls and text messages that may be autodialed or use a prerecorded or artificial voice</strong>. Consent is not a condition of receiving the review or of any purchase. Message and data rates may apply and message frequency varies. I can opt out at any time by replying STOP to a text, saying so on a call, or emailing <a href="mailto:paduaco@outlook.com">paduaco@outlook.com</a>. See the <a href="/disclaimer" target="_blank" rel="noopener">disclosures, privacy notice and terms</a>.</span><span data-l="es">Acepto que <strong>Padua&nbsp;Co&nbsp;LLC</strong> &mdash; y, solo después de que yo apruebe una presentación, <strong>una compañía participante</strong> &mdash; me contacte al teléfono y email de arriba sobre mi revisión de retiro, incluso con <strong>llamadas y mensajes de texto que pueden ser automáticos o usar una voz pregrabada o artificial</strong>. Dar este consentimiento no es una condición para recibir la revisión ni para ninguna compra. Pueden aplicar cargos por mensajes y datos, y la frecuencia de los mensajes varía. Puedo cancelar en cualquier momento respondiendo STOP a un texto, diciéndolo en una llamada o escribiendo a <a href="mailto:paduaco@outlook.com">paduaco@outlook.com</a>. Ver las <a href="/disclaimer" target="_blank" rel="noopener">divulgaciones, aviso de privacidad y términos</a>.</span></span>
           </label>
-          <em class="msg">Please tick the box so we know we may contact you.</em>
+          <em class="msg"><span data-l="en">Please tick the box so we know we may contact you.</span><span data-l="es">Marca la casilla para saber que te podemos contactar.</span></em>
         </div>
       </section>
 
       <!-- STEP 2: DOB + service -->
       <section class="step" data-step="2">
-        <div class="kick">Your timeline</div>
-        <h2>When could you retire?</h2>
-        <p class="sub">We use this to estimate your FERS eligibility.</p>
-        <label class="f"><span>Date of birth (MM-DD-YYYY)</span><input type="text" name="dob" inputmode="numeric" placeholder="MM-DD-YYYY" maxlength="10" required><em class="msg">Enter a valid date as MM-DD-YYYY.</em></label>
-        <label class="f"><span>Years of federal service</span><input type="number" name="yos" inputmode="decimal" min="0" max="60" step="0.5" required><em class="msg">Enter your years of service (0–60).</em></label>
-        <label class="f"><span>Desired retirement date (MM-DD-YYYY)</span><input type="text" name="retire_date" inputmode="numeric" placeholder="MM-DD-YYYY" maxlength="10" required><em class="msg">Enter a future date as MM-DD-YYYY.</em></label>
+        <div class="kick"><span data-l="en">Your timeline</span><span data-l="es">Tus fechas</span></div>
+        <h2><span data-l="en">When could you retire?</span><span data-l="es">¿Cuándo te podrías retirar?</span></h2>
+        <p class="sub"><span data-l="en">We use this to estimate your FERS eligibility.</span><span data-l="es">Lo usamos para estimar cuándo eres elegible bajo FERS.</span></p>
+        <label class="f"><span><span data-l="en">Date of birth (MM-DD-YYYY)</span><span data-l="es">Fecha de nacimiento (MM-DD-AAAA)</span></span><input type="text" name="dob" inputmode="numeric" placeholder="MM-DD-YYYY" maxlength="10" required><em class="msg"><span data-l="en">Enter a valid date as MM-DD-YYYY.</span><span data-l="es">Escribe una fecha válida como MM-DD-AAAA.</span></em></label>
+        <label class="f"><span><span data-l="en">Years of federal service</span><span data-l="es">Años de servicio federal</span></span><input type="number" name="yos" inputmode="decimal" min="0" max="60" step="0.5" required><em class="msg"><span data-l="en">Enter your years of service (0–60).</span><span data-l="es">Escribe tus años de servicio (0–60).</span></em></label>
+        <label class="f"><span><span data-l="en">Desired retirement date (MM-DD-YYYY)</span><span data-l="es">Fecha en que te quieres retirar (MM-DD-AAAA)</span></span><input type="text" name="retire_date" inputmode="numeric" placeholder="MM-DD-YYYY" maxlength="10" required><em class="msg"><span data-l="en">Enter a future date as MM-DD-YYYY.</span><span data-l="es">Escribe una fecha futura como MM-DD-AAAA.</span></em></label>
       </section>
 
       <!-- STEP 3: Savings -->
       <section class="step" data-step="3">
-        <div class="kick">Your savings</div>
-        <h2>About how much is in your Thrift Savings Plan?</h2>
-        <p class="sub">A rough range is fine.</p>
+        <div class="kick"><span data-l="en">Your savings</span><span data-l="es">Tus ahorros</span></div>
+        <h2><span data-l="en">About how much is in your Thrift Savings Plan?</span><span data-l="es">¿Cuánto tienes más o menos en tu Thrift Savings Plan (TSP)?</span></h2>
+        <p class="sub"><span data-l="en">A rough range is fine.</span><span data-l="es">Un aproximado está bien.</span></p>
         <div class="opts" data-group="savings">
           <label class="opt"><input type="radio" name="savings" value="0-75k">$0 – $75K</label>
           <label class="opt"><input type="radio" name="savings" value="75k-150k">$75K – $150K</label>
           <label class="opt"><input type="radio" name="savings" value="150k-1m">$150K – $1M</label>
-          <em class="group-msg">Choose one option.</em>
+          <em class="group-msg"><span data-l="en">Choose one option.</span><span data-l="es">Escoge una opción.</span></em>
         </div>
       </section>
 
       <!-- STEP 4: Location -->
       <section class="step" data-step="4">
-        <div class="kick">Last step</div>
-        <h2>Where do you live?</h2>
-        <p class="sub">So we can match you with a specialist in your area.</p>
+        <div class="kick"><span data-l="en">Last step</span><span data-l="es">Último paso</span></div>
+        <h2><span data-l="en">Where do you live?</span><span data-l="es">¿Dónde vives?</span></h2>
+        <p class="sub"><span data-l="en">So we can match you with a specialist in your area.</span><span data-l="es">Para conectarte con un especialista en tu área.</span></p>
         <div class="opts" data-group="location">
           <label class="opt"><input type="radio" name="location" value="Puerto Rico">Puerto Rico</label>
           <label class="opt"><input type="radio" name="location" value="Florida">Florida</label>
-          <label class="opt"><input type="radio" name="location" value="Other">Other</label>
-          <em class="group-msg">Choose one option.</em>
+          <label class="opt"><input type="radio" name="location" value="Other"><span data-l="en">Other</span><span data-l="es">Otro</span></label>
+          <em class="group-msg"><span data-l="en">Choose one option.</span><span data-l="es">Escoge una opción.</span></em>
         </div>
-        <label class="f" id="otherWrap"><span>Your state or country</span><input type="text" name="location_other"><em class="msg">Tell us where you live.</em></label>
+        <label class="f" id="otherWrap"><span><span data-l="en">Your state or country</span><span data-l="es">Tu estado o país</span></span><input type="text" name="location_other"><em class="msg"><span data-l="en">Tell us where you live.</span><span data-l="es">Dinos dónde vives.</span></em></label>
       </section>
 
       <!-- DONE -->
       <section class="step done" data-step="5">
         <div class="check"><svg width="28" height="28" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8.5 15 16 5"/></svg></div>
-        <h2>You're all set.</h2>
-        <p class="sub">Thank you. A member of our team will reach out within one business day to schedule your review.</p>
-        <p class="fine" style="margin:-8px 0 20px">Reference number: <strong id="refOut" style="color:#fff;letter-spacing:.06em"></strong></p>
-        <a class="btn" href="/assets/retirement-checklist.pdf" download>Download your free retirement checklist <span class="arr">↓</span></a>
-        <p style="margin-top:16px"><a href="/" style="color:rgba(255,255,255,.7)">Back to home</a></p>
+        <h2><span data-l="en">You're all set.</span><span data-l="es">¡Listo!</span></h2>
+        <p class="sub"><span data-l="en">Thank you. A member of our team will reach out within one business day to schedule your review.</span><span data-l="es">Gracias. Alguien de nuestro equipo te contactará en un día laborable para coordinar tu revisión.</span></p>
+        <p class="fine" style="margin:-8px 0 20px"><span data-l="en">Reference number:</span><span data-l="es">Número de referencia:</span> <strong id="refOut" style="color:#fff;letter-spacing:.06em"></strong></p>
+        <a class="btn" href="/assets/retirement-checklist-2027.pdf" download><span data-l="en">Download your free retirement checklist</span><span data-l="es">Descarga gratis tu lista de retiro</span> <span class="arr">↓</span></a>
+        <p style="margin-top:16px"><a href="/" style="color:rgba(255,255,255,.7)"><span data-l="en">Back to home</span><span data-l="es">Volver al inicio</span></a></p>
       </section>
 
       <div class="actions" id="actions">
-        <button type="button" class="back" id="backBtn" hidden>Back</button>
-        <button type="submit" class="btn" id="nextBtn">Continue <span class="arr">→</span></button>
+        <button type="button" class="back" id="backBtn" hidden><span data-l="en">Back</span><span data-l="es">Atrás</span></button>
+        <button type="submit" class="btn" id="nextBtn"><span data-l="en">Continue</span><span data-l="es">Continuar</span> <span class="arr">→</span></button>
       </div>
-      <p class="fine" id="fine">We use your answers to prepare your review and to arrange one introduction. We share them with a participating company only after you approve that introduction &mdash; never with anyone else without your permission. <a href="/disclaimer" target="_blank" rel="noopener" style="color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:3px;">Disclosures, Privacy &amp; Terms</a></p>
+      <p class="fine" id="fine"><span data-l="en">We use your answers to prepare your review and to arrange one introduction. We share them with a participating company only after you approve that introduction &mdash; never with anyone else without your permission.</span><span data-l="es">Usamos tus respuestas para preparar tu revisión y coordinar una presentación. Solo las compartimos con una compañía participante después de que apruebes esa presentación, y nunca con nadie más sin tu permiso.</span> <a href="/disclaimer" target="_blank" rel="noopener" style="color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:3px;"><span data-l="en">Disclosures, Privacy &amp; Terms</span><span data-l="es">Divulgaciones, privacidad y términos</span></a></p>
     </form>
 
   </div>
@@ -347,11 +350,11 @@ function show(n){
   step = n;
   steps.forEach(s => s.classList.toggle('on', +s.dataset.step === n));
   document.getElementById('barFill').style.width = (Math.min(n,4)/4*100) + '%';
-  document.getElementById('stepPill').textContent = n <= 4 ? `Step ${n} of 4` : 'Complete';
+  document.getElementById('stepPill').innerHTML = n <= 4 ? `<span data-l="en">Step ${n} of 4</span><span data-l="es">Paso ${n} de 4</span>` : '<span data-l="en">Complete</span><span data-l="es">Completado</span>';
   document.getElementById('backBtn').hidden = n === 1 || n > 4;
   document.getElementById('actions').hidden = n > 4;
   document.getElementById('fine').hidden = n > 4;
-  document.getElementById('nextBtn').innerHTML = n === 4 ? 'Submit <span class="arr">→</span>' : 'Continue <span class="arr">→</span>';
+  document.getElementById('nextBtn').innerHTML = n === 4 ? '<span data-l="en">Submit</span><span data-l="es">Enviar</span> <span class="arr">→</span>' : '<span data-l="en">Continue</span><span data-l="es">Continuar</span> <span class="arr">→</span>';
   window.scrollTo({top:0, behavior:'smooth'});
   const first = steps.find(x => x.classList.contains('on'))?.querySelector('input'); if (first && n > 1 && n <= 4 && matchMedia('(min-width:681px)').matches) first.focus({preventScroll:true});
 }
@@ -418,6 +421,15 @@ f.addEventListener('input', e => e.target.closest('.bad')?.classList.remove('bad
   contactSent = true;
   if (validate(1)) show(2);
 })();
+</script>
+<script>
+(function(){var r=document.documentElement;
+function set(v){r.setAttribute('data-lang',v);r.lang=v;try{localStorage.setItem('pd-lang',v)}catch(e){}
+document.querySelectorAll('[data-set=lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});document.dispatchEvent(new CustomEvent('pd-lang',{detail:v}))}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-set=lang]');if(b)set(b.dataset.v)});
+var l=(navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en';
+try{l=localStorage.getItem('pd-lang')||l}catch(e){}
+set(l)})();
 </script>
 <script src="/holiday.js" defer></script>
 </body>
