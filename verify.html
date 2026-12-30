@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a certificate — Padua Co</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/agent.css">
+</head>
+<body>
+<nav class="topnav"><a href="/"><img src="/assets/logo-white.png" alt="Padua Co"></a><span class="who">Certificate check</span></nav>
+<main class="wrap">
+<div class="kick">Federal Benefits Agent Training</div>
+<h1>Certificate check</h1>
+<section class="card" id="out"><p>Checking…</p></section>
+<p style="font-size:14px;color:#585858">Padua Co certificates show completion of a private training course. They are not issued, approved or endorsed by OPM, FRTIB, SSA or any government agency, and they are not a license or continuing education credit.</p>
+</main>
+<script>
+(function(){var o=document.getElementById('out');
+function fmt(t){return new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}
+function show(title,rows,ok){o.innerHTML='';var h=document.createElement('h2');h.textContent=title;h.style.color=ok?'#2E6B3A':'#9B2C2C';o.appendChild(h);
+rows.forEach(function(r){var p=document.createElement('p');var b=document.createElement('strong');b.textContent=r[0]+': ';p.appendChild(b);p.appendChild(document.createTextNode(r[1]));o.appendChild(p)})}
+var c=new URLSearchParams(location.search).get('c');
+if(!c){show('No certificate to check',[['How to check','Open the link printed on the certificate.']],false);return}
+fetch('/api/agent-verify?c='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(j){
+if(!j.found){show('Certificate not found',[['Result','This link does not match a Padua Co certificate.']],false);return}
+show(j.valid?'Valid certificate':'Expired certificate',[['Name',j.name],['Course',j.course],['Certificate ID',j.id],['Issued',fmt(j.issued)],[j.valid?'Valid until':'Expired on',fmt(j.expires)]],j.valid)})
+.catch(function(){show('Could not check right now',[['Result','Please try again later.']],false)})})();
+</script>
+</body>
+</html>

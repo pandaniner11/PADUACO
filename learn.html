@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My training — Padua Co</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/agent.css">
+</head>
+<body>
+<nav class="topnav"><a href="/"><img src="/assets/logo-white.png" alt="Padua Co"></a><span class="who"><span id="who"></span> · <a href="#" id="out">Sign out</a></span></nav>
+<div class="preview hide" id="pv">Preview: test mode. No real payments and no emails are sent.</div>
+<main class="wrap">
+<div class="kick">Federal Benefits Agent Training</div>
+<h1 id="hi">My training</h1>
+
+<section class="card" id="buy">
+<h2 id="buyTitle">Get 6 months of access</h2>
+<p id="buyText">One payment of $10.99 opens every lesson and the final exam for 6 months.</p>
+<p style="margin:14px 0"><button class="btn" id="pay">Pay $10.99</button></p>
+<p id="buyNote" style="font-size:14px;color:#585858">By paying you agree to the course terms: lessons are for your own use and may not be copied, recorded or shared.</p>
+<div class="msg" id="mpay"></div>
+</section>
+
+<section class="card hide" id="statusCard">
+<div class="status"><div><h2 style="margin:0">Access active</h2><p id="until"></p></div><button class="btn ghost" id="renew">Add 6 months ($10.99)</button></div>
+<div class="msg" id="mrenew"></div>
+</section>
+
+<section class="card hide" id="certCard">
+<h2>Your certificate</h2>
+<p id="certText"></p>
+<p style="margin-top:12px"><a class="btn" href="/certificate">View certificate</a></p>
+</section>
+
+<section id="lessonView" class="hide">
+<p><a href="#" id="closeLesson">← Back to the course</a></p>
+<div class="viewer" id="viewer"><div class="wm" id="wm"></div><div class="body" id="lessonBody"></div></div>
+<p style="font-size:13px;color:#585858">Lessons are licensed to you alone. Your name and email are shown on every page.</p>
+</section>
+
+<section id="courseView">
+<section class="card" id="examCard">
+<h2>Final exam</h2>
+<p id="examText"></p>
+<p style="margin-top:12px"><button class="btn" id="startExam">Start the exam</button></p>
+<div class="msg" id="mexam"></div>
+</section>
+
+<section id="examView" class="card hide">
+<div class="timer" id="timer"></div>
+<form id="examForm"></form>
+<p style="margin-top:16px"><button class="btn" id="submitExam">Submit my answers</button></p>
+</section>
+
+<section class="card" id="map">
+<h2>Course</h2>
+<p style="font-size:15px">The preview includes three sample lessons. The rest are listed so you can see the full course.</p>
+<div id="topics"></div>
+</section>
+
+<section class="card tools hide" id="tools">
+<h2>Preview tools</h2>
+<p>These buttons exist only in the preview so you can test each step.</p>
+<p style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn ghost" id="expire">End my access now</button><button class="btn ghost" id="reset">Start over</button></p>
+</section>
+</section>
+</main>
+<footer class="foot">A private training course offered by Padua Co. Not issued, approved or endorsed by OPM, FRTIB, SSA or any government agency. · <a href="/disclaimer">Disclosures, Privacy &amp; Terms</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var S=null, exam=null, tick=null;
+var SAMPLE={'1.4':'1.4.1','4.2':'4.2.1','5.4':'5.4.3'};
+var COURSE=[
+['1. FEHB (health insurance)',['1.1 How FEHB works','1.2 Cost and premiums','1.3 Enrolling and changing plans','1.4 Keeping FEHB in retirement','1.5 FEHB and Medicare','1.6 Leaving federal service']],
+['2. FEGLI (life insurance)',['2.1 Basic insurance','2.2 Optional insurance','2.3 Enrolling, changing and cancelling','2.4 FEGLI in retirement','2.5 Claims and special cases']],
+['3. FSAFEDS (flexible spending accounts)',['3.1 The three accounts','3.2 Enrolling and using the money','3.3 Use it or lose it','3.4 Tax and coordination']],
+['4. TSP (Thrift Savings Plan)',['4.1 How the TSP works','4.2 Contributions and limits','4.3 The funds','4.4 Loans and in-service withdrawals','4.5 Taking money out after separation','4.6 Rollovers out and agent compliance']],
+['5. Retirement (FERS and CSRS)',['5.1 The retirement systems','5.2 When a client can retire','5.3 Computing the annuity','5.4 The FERS supplement','5.5 Survivor benefits','5.6 After retirement','5.7 The retirement process','5.8 Putting it together: the client review']]];
+function fmt(t){return new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}
+function fmtT(t){return new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
+function api(u,o){return fetch(u,o).then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.error||'Something went wrong.');e.data=j;throw e}return j})})}
+function post(u,b){return api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})})}
+
+function render(s){S=s;
+if(!s.signedIn){location.replace('/agents');return}
+$('pv').classList.toggle('hide',!s.preview);$('tools').classList.toggle('hide',!s.preview);
+$('who').textContent=s.email;$('hi').textContent='Welcome, '+s.name.split(' ')[0];
+var ended=!s.access&&s.accessUntil;
+$('buy').classList.toggle('hide',s.access);
+$('buyTitle').textContent=ended?'Your access ended on '+fmt(s.accessUntil):'Get 6 months of access';
+$('buyText').textContent=ended?'Renew for $10.99 to open the lessons again for 6 months. Your certificate stays valid.':'One payment of $10.99 opens every lesson and the final exam for 6 months.';
+$('pay').textContent=s.preview?'Pay $10.99 (test)':'Pay $10.99';
+$('statusCard').classList.toggle('hide',!s.access);
+if(s.access)$('until').textContent='Your lessons are open until '+fmt(s.accessUntil)+'.';
+$('certCard').classList.toggle('hide',!s.cert);
+if(s.cert)$('certText').textContent=(s.cert.valid?'Certificate '+s.cert.id+' is valid until '+fmt(s.cert.expires)+'.':'Certificate '+s.cert.id+' expired on '+fmt(s.cert.expires)+'. Take the refresher to renew it.');
+var e=s.exam, left=e.triesPerAccess-e.used;
+var txt=e.questions+' questions picked at random, '+e.minutes+' minutes, '+e.passPct+'% to pass. You have '+left+' of '+e.triesPerAccess+' tries left in this access period.';
+if(e.lastScore!==null)txt+=' Last score: '+e.lastScore+'%.';
+var can=s.access&&left>0&&!(s.cert&&s.cert.valid)&&!(e.nextTryAt&&e.nextTryAt>Date.now());
+if(s.cert&&s.cert.valid)txt='You passed. Your certificate is ready.';
+else if(e.nextTryAt&&e.nextTryAt>Date.now())txt+=' Your next try opens '+fmtT(e.nextTryAt)+'.';
+else if(!s.access)txt+=' The exam opens when your access is active.';
+$('examText').textContent=txt;$('startExam').disabled=!can;
+var html='';COURSE.forEach(function(t){html+='<div class="topic"><h3>'+t[0]+'</h3><ul>';t[1].forEach(function(m){var k=m.split(' ')[0],id=SAMPLE[k];
+html+='<li><span>'+m+'</span>'+(id?(s.access?'<button class="pill open" data-lesson="'+id+'">Open sample lesson '+id+'</button>':'<span class="pill">Locked</span>'):'<span class="pill">Coming soon</span>')+'</li>'});html+='</ul></div>'});
+$('topics').innerHTML=html}
+
+function load(){api('/api/agent-me').then(render)}
+load();
+if(/paid=1/.test(location.search)){history.replaceState(null,'','/learn')}
+
+function pay(msg){return function(){msg.textContent='';post('/api/agent-checkout').then(function(j){if(j.url)location.href=j.url;else{render(j.state);msg.className='msg ok';msg.textContent='Test payment recorded. No money moved.'}}).catch(function(err){msg.className='msg bad';msg.textContent=err.message})}}
+$('pay').addEventListener('click',pay($('mpay')));
+$('renew').addEventListener('click',pay($('mrenew')));
+$('out').addEventListener('click',function(e){e.preventDefault();post('/api/agent-auth',{action:'signout'}).then(function(){location.href='/agents'})});
+$('expire').addEventListener('click',function(){post('/api/agent-me',{action:'expire'}).then(render)});
+$('reset').addEventListener('click',function(){post('/api/agent-me',{action:'reset'}).then(function(){location.href='/agents'})});
+
+// Lesson viewer with watermark and copy protection
+function watermark(text){var t=text.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+var svg='<svg xmlns="http://www.w3.org/2000/svg" width="420" height="170"><text x="10" y="110" transform="rotate(-18 210 85)" font-family="Arial" font-size="15" fill="#181818">'+t+'</text></svg>';
+return 'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-lesson]');if(!b)return;
+api('/api/agent-lesson?id='+encodeURIComponent(b.dataset.lesson)).then(function(l){
+$('lessonBody').innerHTML='<div class="kick">'+l.module+'</div><h2>'+l.title+'</h2>'+l.html;
+$('wm').style.backgroundImage=watermark(l.watermark);
+$('courseView').classList.add('hide');$('lessonView').classList.remove('hide');scrollTo(0,0)}).catch(function(err){alert(err.message)})});
+$('closeLesson').addEventListener('click',function(e){e.preventDefault();$('lessonView').classList.add('hide');$('courseView').classList.remove('hide');$('lessonBody').innerHTML=''});
+['copy','cut','contextmenu','dragstart','selectstart'].forEach(function(ev){$('viewer').addEventListener(ev,function(e){e.preventDefault()})});
+document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&'acpsux'.indexOf(k)>-1&&!e.target.closest('input'))e.preventDefault();if(k==='printscreen'){$('viewer').classList.add('hidden');setTimeout(function(){$('viewer').classList.remove('hidden')},1500)}});
+window.addEventListener('blur',function(){$('viewer').classList.add('hidden')});
+window.addEventListener('focus',function(){$('viewer').classList.remove('hidden')});
+
+// Exam
+$('startExam').addEventListener('click',function(){$('mexam').textContent='';
+api('/api/agent-exam').then(function(x){exam=x;var f=$('examForm');f.innerHTML='';
+x.questions.forEach(function(q,i){var d=document.createElement('div');d.className='q';var p=document.createElement('p');p.textContent=(i+1)+'. '+q.q;d.appendChild(p);
+q.a.forEach(function(a,j){var l=document.createElement('label');var r=document.createElement('input');r.type='radio';r.name=q.id;r.value=j;l.appendChild(r);var sp=document.createElement('span');sp.textContent=a;l.appendChild(sp);d.appendChild(l)});f.appendChild(d)});
+$('examCard').classList.add('hide');$('map').classList.add('hide');$('examView').classList.remove('hide');
+clearInterval(tick);tick=setInterval(function(){var ms=x.endsAt-Date.now();if(ms<=0){clearInterval(tick);submit();return}
+$('timer').textContent='Time left: '+Math.floor(ms/6e4)+':'+String(Math.floor(ms%6e4/1e3)).padStart(2,'0')},500)})
+.catch(function(err){$('mexam').className='msg bad';$('mexam').textContent=err.message})});
+function submit(){if(!exam)return;clearInterval(tick);var ans={};exam.questions.forEach(function(q){var c=document.querySelector('input[name="'+q.id+'"]:checked');if(c)ans[q.id]=Number(c.value)});
+var tok=exam.token;exam=null;post('/api/agent-exam',{token:tok,answers:ans}).then(function(r){
+$('examView').classList.add('hide');$('examCard').classList.remove('hide');$('map').classList.remove('hide');render(r.state);
+$('mexam').className='msg '+(r.passed?'ok':'bad');
+$('mexam').textContent=r.late?'Time ran out, so this try did not count as a pass.':(r.passed?'You passed with '+r.score+'% ('+r.right+' of '+r.total+'). Your certificate is ready.':'You scored '+r.score+'% ('+r.right+' of '+r.total+'). You need '+r.state.exam.passPct+'% to pass.');scrollTo(0,0)})
+.catch(function(err){alert(err.message)})}
+$('submitExam').addEventListener('click',function(e){e.preventDefault();if(confirm('Submit your answers? You cannot change them after.'))submit()});
+})();
+</script>
+</body>
+</html>
