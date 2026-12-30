@@ -21,7 +21,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Gloock&display=swap" rel="stylesheet">
 
 <script>/* Scroll motion: only where the browser supports it and the visitor has not asked for less motion. */
-if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('pd-motion');</script>
+(function(){var f=/[?&]motion=on\b/.test(location.search),r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&(f||!r))document.documentElement.classList.add('pd-motion');if(f)document.documentElement.classList.add('pd-force')})();</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -78,10 +79,10 @@ details[open] .body{max-height:300px;opacity:1}
 .fade-up{animation:fade-up .7s ease-out both}
 
 /* ── Scroll motion (fade up once, as each block comes into view) ── */
-html.pd-motion .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .7s cubic-bezier(.22,.7,.2,1);transition-delay:var(--d,0s)}
+html.pd-motion .rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease-out,transform .9s cubic-bezier(.22,.7,.2,1);transition-delay:var(--d,0s)}
 html.pd-motion .rv.in{opacity:1;transform:none}
 @media(max-width:768px){html.pd-motion .rv{transition-delay:0s}}
-@media(prefers-reduced-motion:reduce){html.pd-motion .rv{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){html.pd-motion:not(.pd-force) .rv{opacity:1;transform:none;transition:none}}
 
 /* ── "Find out" bar that follows the visitor after the hero ── */
 .pd-bar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(16px,5vw,48px);padding-top:max(10px,env(safe-area-inset-top));background:rgba(24,24,24,.96);border-bottom:1px solid rgba(181,148,16,.35);box-shadow:0 6px 18px -10px rgba(0,0,0,.6);transform:translateY(-110%);visibility:hidden;transition:transform .35s cubic-bezier(.22,.7,.2,1),visibility 0s linear .35s}
@@ -89,7 +90,7 @@ html.pd-motion .rv.in{opacity:1;transform:none}
 .pd-bar img{height:30px;width:auto;display:block}
 .pd-bar .btn-primary{font-size:15px;padding:9px 20px;box-shadow:none}
 @media(max-width:440px){.pd-bar img{height:26px}.pd-bar .btn-primary{padding:8px 12px;font-size:14px}}
-@media(prefers-reduced-motion:reduce){.pd-bar,.pd-bar.show{transition:none}}
+@media(prefers-reduced-motion:reduce){html:not(.pd-force) .pd-bar,html:not(.pd-force) .pd-bar.show{transition:none}}
 
 /* ── Responsive ── */
 @media(max-width:768px){
@@ -491,7 +492,7 @@ set(l)})();
   var html=document.documentElement;if(!('IntersectionObserver' in window))return;
   // Fade-up reveals: each block animates once, the first time it comes into view.
   if(html.classList.contains('pd-motion')){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.15});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
     // Safety net: if anything goes wrong, never leave a section hidden.
     setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')})},1500);
