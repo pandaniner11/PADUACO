@@ -97,6 +97,9 @@ a{color:inherit}
 .mailbtn{border:0;cursor:pointer;font:17px var(--f);padding:12px 22px}
 .mailbtn:disabled{opacity:.6;cursor:default}
 .mailmsg{font-size:15px;color:var(--g1)}
+.pick{font-size:17px;color:var(--g1);margin:0 0 10px}
+.gate{margin-top:16px}
+.gmsg{font-size:15px;color:var(--g1);margin-top:10px}
 .result{margin-top:22px}
 .type{background:var(--ink);color:#fff;border-radius:12px;padding:20px 22px}
 .type .kick{font-size:12px}
@@ -149,9 +152,9 @@ details.how ul{margin:8px 0 0 20px}
 
 <main>
 <div class="wrap">
-<form class="card gate" id="gate" novalidate>
-<h2><span data-l="en">Before you start</span><span data-l="es">Antes de empezar</span></h2>
-<p class="hint"><span data-l="en">Tell us who you are and the calculators open right away.</span><span data-l="es">Dinos quién eres y las calculadoras se abren de inmediato.</span></p>
+<form class="card gate" id="gate" novalidate hidden>
+<h2><span data-l="en">Where should we send your results?</span><span data-l="es">¿A dónde te enviamos tus resultados?</span></h2>
+<p class="hint"><span data-l="en">We email this estimate to you. The calculator itself is free to use without this.</span><span data-l="es">Te enviamos este estimado por email. La calculadora es gratis de usar sin esto.</span></p>
 <div class="row2">
 <div class="fld"><label for="g-fn"><span data-l="en">First name</span><span data-l="es">Nombre</span></label><input id="g-fn" name="firstname" autocomplete="given-name" required><em class="msg"><span data-l="en">Enter your first name.</span><span data-l="es">Escribe tu nombre.</span></em></div>
 <div class="fld"><label for="g-ln"><span data-l="en">Last name</span><span data-l="es">Apellido</span></label><input id="g-ln" name="lastname" autocomplete="family-name" required><em class="msg"><span data-l="en">Enter your last name.</span><span data-l="es">Escribe tu apellido.</span></em></div>
@@ -159,9 +162,11 @@ details.how ul{margin:8px 0 0 20px}
 <div class="fld"><label for="g-em"><span data-l="en">Email</span><span data-l="es">Email</span></label><input id="g-em" name="email" type="email" autocomplete="email" required><em class="msg"><span data-l="en">Enter a valid email.</span><span data-l="es">Escribe un email válido.</span></em></div>
 </div>
 <div class="cfld" data-f="consent"><label class="consent"><input type="checkbox" name="consent"><span class="ctext"><span data-l="en">I agree that <strong>Padua&nbsp;Co&nbsp;LLC</strong> &mdash; and, only after I approve an introduction, <strong>one participating company</strong> &mdash; may contact me at the phone number and email above about my retirement review, including by <strong>calls and text messages that may be autodialed or use a prerecorded or artificial voice</strong>. Consent is not a condition of receiving the review or of any purchase. Message and data rates may apply and message frequency varies. I can opt out at any time by replying STOP to a text, saying so on a call, or emailing <a href="mailto:paduaco@outlook.com">paduaco@outlook.com</a>. See the <a href="/disclaimer" target="_blank" rel="noopener">disclosures, privacy notice and terms</a>.</span><span data-l="es">Acepto que <strong>Padua&nbsp;Co&nbsp;LLC</strong> &mdash; y, solo después de que yo apruebe una presentación, <strong>una compañía participante</strong> &mdash; me contacte al teléfono y email de arriba sobre mi revisión de retiro, incluso con <strong>llamadas y mensajes de texto que pueden ser automáticos o usar una voz pregrabada o artificial</strong>. Dar este consentimiento no es una condición para recibir la revisión ni para ninguna compra. Pueden aplicar cargos por mensajes y datos, y la frecuencia de los mensajes varía. Puedo cancelar en cualquier momento respondiendo STOP a un texto, diciéndolo en una llamada o escribiendo a <a href="mailto:paduaco@outlook.com">paduaco@outlook.com</a>. Ver las <a href="/disclaimer" target="_blank" rel="noopener">divulgaciones, aviso de privacidad y términos</a>.</span></span></label><em class="msg"><span data-l="en">Please tick the box so we know we may contact you.</span><span data-l="es">Marca la casilla para saber que te podemos contactar.</span></em></div>
-<button type="submit" class="btn go"><span data-l="en">Open the calculator</span><span data-l="es">Abrir la calculadora</span> →</button>
+<button type="submit" class="btn go"><span data-l="en">Email me my results</span><span data-l="es">Envíame mis resultados</span> →</button>
+<p class="gmsg" aria-live="polite"></p>
 </form>
-<div id="calcs" hidden>
+<div id="calcs">
+<p class="pick"><span data-l="en">Free to use, no sign-up. Pick the one that fits your job:</span><span data-l="es">Gratis, sin registrarte. Escoge la que va con tu trabajo:</span></p>
 <div class="tabs" role="tablist" aria-label="Calculator">
 <button type="button" role="tab" id="tab-fers" aria-controls="calc-fers" aria-selected="true" data-tab="fers"><span data-l="en">FERS + Social Security</span><span data-l="es">FERS + Seguro Social</span><small><span data-l="en">Most federal employees</span><span data-l="es">La mayoría de los empleados federales</span></small></button>
 <button type="button" role="tab" id="tab-leo" aria-controls="calc-leo" aria-selected="false" data-tab="leo"><span data-l="en">Law enforcement + Social Security</span><span data-l="es">Policía federal + Seguro Social</span><small><span data-l="en">Special retirement coverage</span><span data-l="es">Cubierta especial de retiro</span></small></button>
@@ -471,14 +476,7 @@ function render(panel,mode){
   out.innerHTML=h;
   var mb=out.querySelector('.mail');
   if(mb&&window.pdHS&&window.pdHS.on()){mb.hidden=false;
-    mb.querySelector('button').addEventListener('click',function(){
-      var b=this,msg=mb.querySelector('.mailmsg');b.disabled=true;
-      var c=out.cloneNode(true);c.querySelectorAll('.mail,details').forEach(function(x){x.remove();});
-      var tmp=document.createElement('div');tmp.style.cssText='position:absolute;left:-9999px;top:0;width:700px';tmp.appendChild(c);document.body.appendChild(tmp);
-      var tab=document.querySelector('[role=tab][aria-selected=true]');
-      var text=(tab?tab.innerText.split('\n')[0]+'\n\n':'')+c.innerText.replace(/\n{3,}/g,'\n\n').trim();tmp.remove();
-      window.pdHS.send(text).then(function(ok){msg.innerHTML=ok?L('Sent. Check your email in a few minutes.','Enviado. Revisa tu email en unos minutos.'):L('We could not send it right now.','No pudimos enviarlo ahora.');if(!ok)b.disabled=false;try{gtag('event','calculator_results_emailed')}catch(e){}});
-    });}
+    mb.querySelector('button').addEventListener('click',function(){window.pdHS.request(panel,mb);});}
 }
 
 ['fers','leo'].forEach(function(mode){
@@ -491,32 +489,49 @@ function render(panel,mode){
 
 // Tabs
 var tabs=document.querySelectorAll('[role=tab]');
-function pick(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});}
+function pick(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});var gg=document.getElementById('gate');if(gg)gg.hidden=true;}
 tabs.forEach(function(b){b.addEventListener('click',function(){pick(b);});b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var i=[].indexOf.call(tabs,b),n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n);n.focus();}});});
 if(location.hash==='#leo')pick(document.getElementById('tab-leo'));
 })();
-// ---------- Contact gate (sends to HubSpot, same form as the review page step 1) ----------
+// ---------- Email my results (contact details only for this step; sent to HubSpot) ----------
 (function(){
 var HUBSPOT={portalId:"51313709",contactFormId:"eee239f9-fa2e-42c5-aba2-a7998124715b", // "Funnel - Step 1 Contact"
-  resultsFormId:"", // "Calculator results" form: paste its form ID here to turn on the Email me my results button
-  resultsField:"calculator_results"}; // internal name of the multi-line contact property
+  resultsFormId:"", // "Calculator results" form: paste its form ID here to turn on the Email me these results button
+  resultsField:"calculator_results", // internal name of the multi-line contact property
+  preview:false}; // true only in the preview copy: nothing is sent
 var HS_OPTIONAL=['consent_to_contact','consent_text','padua_lead_source'];
-var g=document.getElementById('gate'),calcs=document.getElementById('calcs');
-function open(){g.hidden=true;calcs.hidden=false;}
-try{if(sessionStorage.getItem('pd-contact'))open();}catch(e){}
+var g=document.getElementById('gate'),cur=null;
+try{sessionStorage.setItem('pd-src','Calculator');}catch(e){}
+function L(en,es){return '<span data-l="en">'+en+'</span><span data-l="es">'+es+'</span>';}
 function hsSubmit(fields,allowPrune,formId){
+  if(HUBSPOT.preview)return Promise.resolve();
   var hutk=(document.cookie.match(/hubspotutk=([^;]+)/)||[])[1];
   var ctx={pageUri:location.href,pageName:document.title};if(hutk)ctx.hutk=hutk;
   return fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+HUBSPOT.portalId+'/'+(formId||HUBSPOT.contactFormId),{
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({fields:Object.keys(fields).map(function(k){return {objectTypeId:'0-1',name:k,value:String(fields[k])};}),context:ctx})
-  }).then(function(r){if(r.ok)return;return r.text().then(function(t){
+  }).then(function(r){if(r.ok)return true;return r.text().then(function(t){
     if(allowPrune!==false&&r.status===400&&/FIELD_NOT_IN_FORM_DEFINITION/.test(t)){var p={};Object.keys(fields).forEach(function(k){if(HS_OPTIONAL.indexOf(k)<0)p[k]=fields[k];});return hsSubmit(p,false,formId);}
-    console.error('HubSpot error',r.status,t);});}).catch(function(e){console.error('HubSpot network error',e);});
+    console.error('HubSpot error',r.status,t);return false;});}).catch(function(e){console.error('HubSpot network error',e);return false;});
 }
-window.pdHS={on:function(){var c=null;try{c=JSON.parse(sessionStorage.getItem('pd-contact')||'null')}catch(e){}return !!(HUBSPOT.resultsFormId&&c&&c.email);},
-  send:function(text){var c=null;try{c=JSON.parse(sessionStorage.getItem('pd-contact')||'null')}catch(e){}if(!c||!HUBSPOT.resultsFormId)return Promise.resolve(false);
-    var f={email:c.email,firstname:c.firstname,padua_lead_source:'Calculator'};f[HUBSPOT.resultsField]=text;return hsSubmit(f,true,HUBSPOT.resultsFormId).then(function(){return true;});}};
+function contact(){try{return JSON.parse(sessionStorage.getItem('pd-contact')||'null');}catch(e){return null;}}
+function resultsText(panel){
+  var out=panel.querySelector('.result'),c=out.cloneNode(true);c.querySelectorAll('.mail,details').forEach(function(x){x.remove();});
+  var tmp=document.createElement('div');tmp.style.cssText='position:absolute;left:-9999px;top:0;width:700px';tmp.appendChild(c);document.body.appendChild(tmp);
+  var tab=document.querySelector('[role=tab][aria-selected=true]');
+  var text=(tab?tab.innerText.split('\n')[0]+'\n\n':'')+c.innerText.replace(/\n{3,}/g,'\n\n').trim();tmp.remove();return text;
+}
+function sendResults(panel,c){
+  var f={email:c.email,firstname:c.firstname,padua_lead_source:'Calculator'};f[HUBSPOT.resultsField]=resultsText(panel);
+  return hsSubmit(f,true,HUBSPOT.resultsFormId).then(function(ok){ok=ok!==false;try{if(ok)gtag('event','calculator_results_emailed');}catch(e){}return ok;});
+}
+function done(msgEl,ok){msgEl.innerHTML=ok?L('Sent. Check your email in a few minutes.','Enviado. Revisa tu email en unos minutos.')+(HUBSPOT.preview?' '+L('(Preview: nothing was sent.)','(Vista previa: no se envió nada.)'):''):L('We could not send it right now. Please try again.','No pudimos enviarlo ahora. Intenta otra vez.');}
+window.pdHS={on:function(){return !!HUBSPOT.resultsFormId;},
+  request:function(panel,mb){
+    var c=contact(),msg=mb.querySelector('.mailmsg');
+    if(c&&c.email){mb.querySelector('button').disabled=true;sendResults(panel,c).then(function(ok){done(msg,ok);if(!ok)mb.querySelector('button').disabled=false;});return;}
+    cur=panel;panel.after(g);g.hidden=false;g.querySelector('.gmsg').innerHTML='';g.elements.firstname.focus();
+  }};
 function val(n){return (g.elements[n].value||'').trim();}
 function mark(n,ok){var w=g.elements[n].closest('.fld,.cfld');w.classList.toggle('bad',!ok);return ok;}
 g.addEventListener('input',function(e){var b=e.target.closest('.bad');if(b)b.classList.remove('bad');});
@@ -524,18 +539,20 @@ g.addEventListener('submit',function(e){
   e.preventDefault();
   var ok=[mark('firstname',!!val('firstname')),mark('lastname',!!val('lastname')),mark('phone',val('phone').replace(/\D/g,'').length>=10),
     mark('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))),mark('consent',g.elements.consent.checked)].every(Boolean);
-  if(!ok)return;
+  if(!ok||!cur)return;
+  var btn=g.querySelector('.go');btn.disabled=true;
   var lang=document.documentElement.getAttribute('data-lang')||'en';
   var ct=g.querySelector('.ctext [data-l='+lang+']');
   var c={firstname:val('firstname'),lastname:val('lastname'),phone:val('phone'),email:val('email'),consent_to_contact:true,consent_text:ct?ct.innerText.replace(/\s+/g,' ').trim():'',padua_lead_source:'Calculator'};
-  hsSubmit(c);
-  try{sessionStorage.setItem('pd-src','Calculator');}catch(e){}
   try{sessionStorage.setItem('pd-contact',JSON.stringify({firstname:c.firstname,lastname:c.lastname,phone:c.phone,email:c.email}));}catch(e){}
   try{gtag('event','calculator_contact_submitted');}catch(e){}
-  open();window.scrollTo({top:g.parentNode.offsetTop-10,behavior:'smooth'});
+  hsSubmit(c).then(function(){return sendResults(cur,c);}).then(function(ok){
+    btn.disabled=false;
+    if(ok){g.hidden=true;var m=cur.querySelector('.mail');if(m){m.querySelector('button').disabled=true;done(m.querySelector('.mailmsg'),true);}}
+    else done(g.querySelector('.gmsg'),false);
+  });
 });
 })();
-
 </script>
 <script src="/holiday.js" defer></script>
 </body>
