@@ -20,6 +20,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Gloock&display=swap" rel="stylesheet">
 
+<script>/* Scroll motion: only where the browser supports it and the visitor has not asked for less motion. */
+(function(){var f=/[?&]motion=on\b/.test(location.search),r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&(f||!r))document.documentElement.classList.add('pd-motion');if(f)document.documentElement.classList.add('pd-force')})();</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -75,6 +78,21 @@ details[open] .body{max-height:300px;opacity:1}
 @keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .fade-up{animation:fade-up .7s ease-out both}
 
+/* ── Scroll motion (fade up once, as each block comes into view) ── */
+html.pd-motion .rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease-out,transform .9s cubic-bezier(.22,.7,.2,1);transition-delay:var(--d,0s)}
+html.pd-motion .rv.in{opacity:1;transform:none}
+html.pd-motion .rv:not(.in){transition-delay:0s}
+@media(max-width:768px){html.pd-motion .rv{transition-delay:0s}}
+@media(prefers-reduced-motion:reduce){html.pd-motion:not(.pd-force) .rv{opacity:1;transform:none;transition:none}}
+
+/* ── "Find out" bar that follows the visitor after the hero ── */
+.pd-bar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(16px,5vw,48px);padding-top:max(10px,env(safe-area-inset-top));background:rgba(24,24,24,.96);border-bottom:1px solid rgba(181,148,16,.35);box-shadow:0 6px 18px -10px rgba(0,0,0,.6);transform:translateY(-110%);visibility:hidden;transition:transform .35s cubic-bezier(.22,.7,.2,1),visibility 0s linear .35s}
+.pd-bar.show{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.22,.7,.2,1),visibility 0s}
+.pd-bar img{height:30px;width:auto;display:block}
+.pd-bar .btn-primary{font-size:15px;padding:9px 20px;box-shadow:none}
+@media(max-width:440px){.pd-bar img{height:26px}.pd-bar .btn-primary{padding:8px 12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html:not(.pd-force) .pd-bar,html:not(.pd-force) .pd-bar.show{transition:none}}
+
 /* ── Responsive ── */
 @media(max-width:768px){
   .hero-buttons{flex-direction:column;width:100%}
@@ -112,10 +130,18 @@ html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!impor
   </div>
 </nav>
 
+<!-- "Find out" bar: slides in after the hero, hides near the footer (home page only) -->
+<div class="pd-bar" id="pd-bar">
+  <a href="/" style="display:flex;align-items:center;"><img src="assets/logo-white.png" alt="Padua Co"></a>
+  <div style="display:flex;align-items:center;gap:10px;"><div class="seg" role="group" aria-label="Language / Idioma"><button type="button" data-set="lang" data-v="en">EN</button><button type="button" data-set="lang" data-v="es">ES</button></div>
+  <a href="/review" class="btn-primary"><span data-l="en">Find out.</span><span data-l="es">Descúbrelo.</span> <span style="line-height:1;">→</span></a>
+  </div>
+</div>
+
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <!-- HERO · Full-bleed image with gradient overlay                  -->
 <!-- ═══════════════════════════════════════════════════════════════ -->
-<section style="position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;">
+<section id="hero" style="position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;">
   <!-- Background image -->
   <div style="position:absolute;inset:0;background:url('assets/hero-review.jpg') center/cover no-repeat;"></div>
   <!-- Gradient overlay -->
@@ -196,11 +222,11 @@ html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!impor
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="how-it-works" style="background:#FAF7EF;color:#181818;padding:clamp(28px,4vh,44px) clamp(20px,5vw,48px);">
   <div style="max-width:1100px;margin:0 auto;text-align:center;">
-    <div class="label" style="color:#181818;margin-bottom:clamp(20px,3vh,28px);font-size:32px;"><span data-l="en">How it works</span><span data-l="es">Cómo funciona</span></div>
+    <div class="label rv" style="color:#181818;margin-bottom:clamp(20px,3vh,28px);font-size:32px;"><span data-l="en">How it works</span><span data-l="es">Cómo funciona</span></div>
 
     <div class="how-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,40px);text-align:center;">
 
-      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+      <div class="rv" style="--d:.08s;display:flex;flex-direction:column;align-items:center;gap:16px;">
         <div style="width:64px;height:64px;border-radius:50%;background:#181818;display:grid;place-items:center;">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B59410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
         </div>
@@ -208,7 +234,7 @@ html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!impor
         <p style="font-size:15px;line-height:1.6;color:#585858;max-width:32ch;"><span data-l="en">Tell us a little about yourself answering the questionnaire.</span><span data-l="es">Cuéntanos un poco de ti en el cuestionario.</span></p>
       </div>
 
-      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+      <div class="rv" style="--d:.18s;display:flex;flex-direction:column;align-items:center;gap:16px;">
         <div style="width:64px;height:64px;border-radius:50%;background:#181818;display:grid;place-items:center;">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B59410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
         </div>
@@ -216,7 +242,7 @@ html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!impor
         <p style="font-size:15px;line-height:1.6;color:#585858;max-width:32ch;"><span data-l="en">We introduce you to one company we have vetted and trained &mdash; only after you approve it.</span><span data-l="es">Te presentamos a una compañía que hemos evaluado y entrenado, solo después de que tú lo apruebes.</span></p>
       </div>
 
-      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+      <div class="rv" style="--d:.28s;display:flex;flex-direction:column;align-items:center;gap:16px;">
         <div style="width:64px;height:64px;border-radius:50%;background:#181818;display:grid;place-items:center;">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B59410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </div>
@@ -226,7 +252,7 @@ html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!impor
 
     </div>
 
-    <a href="/review" class="btn-primary" style="margin-top:clamp(20px,3vh,28px);">
+    <a href="/review" class="btn-primary rv" style="--d:.38s;margin-top:clamp(20px,3vh,28px);">
       <span data-l="en">Find out.</span><span data-l="es">Descúbrelo.</span>
       <span style="font-size:15px;line-height:1;">→</span>
     </a>
@@ -238,13 +264,13 @@ html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!impor
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section style="background:#181818;color:#fff;" class="section-pad">
   <div style="max-width:1100px;margin:0 auto;">
-    <div style="text-align:center;">
+    <div class="rv" style="text-align:center;">
       <div class="label" style="color:#B59410;margin-bottom:12px;"><span data-l="en">Your Federal Retirement Review</span><span data-l="es">Tu revisión de retiro federal</span></div>
       <h2 style="font-weight:600;letter-spacing:-.02em;line-height:1.08;font-size:32px;color:#fff;margin:0 auto clamp(24px,3vh,36px);">
         <span data-l="en">Know your numbers, know your future!</span><span data-l="es">¡Conoce tus números, conoce tu futuro!</span>
       </h2>
     </div>
-    <p style="text-align:center;font-size:15px;line-height:1.7;color:rgba(255,255,255,.75);max-width:80ch;margin:0 auto;"><span data-l="en">Knowing your retirement number helps you understand how much income you'll need to cover your expenses and support your lifestyle. Before you choose your retirement date, compare your expected income with your spending so you can identify potential gaps and make informed decisions about what comes next.</span><span data-l="es">Saber tu número de retiro te ayuda a entender cuánto ingreso vas a necesitar para cubrir tus gastos y tu estilo de vida. Antes de escoger tu fecha de retiro, compara el ingreso que esperas con lo que gastas para ver si te falta algo y decidir con información qué hacer después.</span></p>
+    <p class="rv" style="--d:.12s;text-align:center;font-size:15px;line-height:1.7;color:rgba(255,255,255,.75);max-width:80ch;margin:0 auto;"><span data-l="en">Knowing your retirement number helps you understand how much income you'll need to cover your expenses and support your lifestyle. Before you choose your retirement date, compare your expected income with your spending so you can identify potential gaps and make informed decisions about what comes next.</span><span data-l="es">Saber tu número de retiro te ayuda a entender cuánto ingreso vas a necesitar para cubrir tus gastos y tu estilo de vida. Antes de escoger tu fecha de retiro, compara el ingreso que esperas con lo que gastas para ver si te falta algo y decidir con información qué hacer después.</span></p>
   </div>
 </section>
 
@@ -256,7 +282,7 @@ html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!impor
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.5vw,20px);" class="review-grid-4">
 
       <!-- Review 1 -->
-      <article style="background:#fff;border:1px solid rgba(24,24,24,.1);border-radius:10px;padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;gap:10px;">
+      <article class="rv" style="--d:0s;background:#fff;border:1px solid rgba(24,24,24,.1);border-radius:10px;padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;gap:10px;">
         <header style="display:flex;align-items:center;gap:10px;">
           <div style="width:36px;height:36px;border-radius:50%;background:#181818;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;">JP</div>
           <div><div style="font-size:15px;font-weight:700;color:#181818;line-height:1.2;">Jan Perez</div><div style="font-size:15px;color:#6B6B6B;margin-top:2px;">PR · Jun 23, 2026</div></div>
@@ -273,7 +299,7 @@ html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!impor
       </article>
 
       <!-- Review 2 -->
-      <article style="background:#fff;border:1px solid rgba(24,24,24,.1);border-radius:10px;padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;gap:10px;">
+      <article class="rv" style="--d:.08s;background:#fff;border:1px solid rgba(24,24,24,.1);border-radius:10px;padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;gap:10px;">
         <header style="display:flex;align-items:center;gap:10px;">
           <div style="width:36px;height:36px;border-radius:50%;background:#181818;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;">JS</div>
           <div><div style="font-size:15px;font-weight:700;color:#181818;line-height:1.2;">Jose Sanchez</div><div style="font-size:15px;color:#6B6B6B;margin-top:2px;">PR · Jun 23, 2026</div></div>
@@ -290,7 +316,7 @@ html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!impor
       </article>
 
       <!-- Review 3 -->
-      <article style="background:#fff;border:1px solid rgba(24,24,24,.1);border-radius:10px;padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;gap:10px;">
+      <article class="rv" style="--d:.16s;background:#fff;border:1px solid rgba(24,24,24,.1);border-radius:10px;padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;gap:10px;">
         <header style="display:flex;align-items:center;gap:10px;">
           <div style="width:36px;height:36px;border-radius:50%;background:#181818;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;">MR</div>
           <div><div style="font-size:15px;font-weight:700;color:#181818;line-height:1.2;">Maria Rivera</div><div style="font-size:15px;color:#6B6B6B;margin-top:2px;">PR · Jun 16, 2026</div></div>
@@ -307,7 +333,7 @@ html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!impor
       </article>
 
       <!-- Review 4 -->
-      <article style="background:#fff;border:1px solid rgba(24,24,24,.1);border-radius:10px;padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;gap:10px;">
+      <article class="rv" style="--d:.24s;background:#fff;border:1px solid rgba(24,24,24,.1);border-radius:10px;padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;gap:10px;">
         <header style="display:flex;align-items:center;gap:10px;">
           <div style="width:36px;height:36px;border-radius:50%;background:#181818;color:#FAF7EF;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;">GA</div>
           <div><div style="font-size:15px;font-weight:700;color:#181818;line-height:1.2;">Gerardo Andujar</div><div style="font-size:15px;color:#6B6B6B;margin-top:2px;">US · Jun 13, 2026</div></div>
@@ -354,14 +380,14 @@ html[data-lang=en] [data-l=es],html[data-lang=es] [data-l=en]{display:none!impor
 <section style="background:#181818;color:#fff;" class="section-pad">
   <div style="max-width:740px;margin:0 auto;">
 
-    <div style="text-align:center;margin-bottom:clamp(28px,4vh,44px);">
+    <div class="rv" style="text-align:center;margin-bottom:clamp(28px,4vh,44px);">
       <div class="label" style="color:#B59410;"><span data-l="en">Questions</span><span data-l="es">Preguntas</span></div>
       <h2 style="font-weight:600;letter-spacing:-.02em;line-height:1.08;font-size:32px;color:#fff;margin-top:8px;">
         <span data-l="en">Frequently <em style="font-style:italic;color:#FAF7EF;">asked</em>.</span><span data-l="es">Preguntas <em style="font-style:italic;color:#FAF7EF;">frecuentes</em>.</span>
       </h2>
     </div>
 
-    <div style="display:flex;flex-direction:column;">
+    <div class="rv" style="--d:.1s;display:flex;flex-direction:column;">
 
       <details style="border-top:1px solid rgba(255,255,255,.14);">
         <summary style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:20px 4px;">
@@ -461,6 +487,28 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-set=
 var l=(navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en';
 try{l=localStorage.getItem('pd-lang')||l}catch(e){}
 set(l)})();
+</script>
+<script>
+(function(){
+  var html=document.documentElement;if(!('IntersectionObserver' in window))return;
+  // Fade-up reveals: a block rises in as it comes into view, and sinks back out
+  // the same way when the visitor scrolls back up past it (it leaves at the bottom).
+  if(html.classList.contains('pd-motion')){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting)e.target.classList.add('in');
+      else if(e.boundingClientRect.top>0)e.target.classList.remove('in');
+    })},{rootMargin:'0px 0px -12% 0px',threshold:.15});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+    // Safety net: if anything goes wrong, never leave a section hidden.
+    setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')})},1500);
+  }
+  // "Find out" bar: shown once the hero has scrolled away, hidden again near the footer.
+  var bar=document.getElementById('pd-bar'),hero=document.getElementById('hero'),foot=document.querySelector('footer');
+  if(!bar||!hero)return;var pastHero=false,atFoot=false;
+  function upd(){bar.classList.toggle('show',pastHero&&!atFoot)}
+  new IntersectionObserver(function(es){var e=es[0];pastHero=!e.isIntersecting&&e.boundingClientRect.top<0;upd()},{threshold:0}).observe(hero);
+  if(foot)new IntersectionObserver(function(es){atFoot=es[0].isIntersecting;upd()},{threshold:0}).observe(foot);
+})();
 </script>
 <script src="/holiday.js" defer></script>
 </body>

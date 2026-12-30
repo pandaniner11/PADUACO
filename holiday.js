@@ -68,7 +68,11 @@
     '</svg>';
 
   function decorateLogo() {
-    var img = document.querySelector('nav img[src*="logo-white"]');
+    // The top nav logo, plus the home page's "Find out" bar logo when there is one.
+    var imgs = document.querySelectorAll('nav img[src*="logo-white"], .pd-bar img[src*="logo-white"]');
+    for (var i = 0; i < imgs.length; i++) decorateOne(imgs[i]);
+  }
+  function decorateOne(img) {
     if (!img || img.parentNode.classList.contains('pc-logo-wrap')) return;
     var wrap = document.createElement('span');
     wrap.className = 'pc-logo-wrap';
