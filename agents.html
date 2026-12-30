@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Federal Benefits Agent Training — Padua Co</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/agent.css">
+</head>
+<body>
+<nav class="topnav"><a href="/"><img src="/assets/logo-white.png" alt="Padua Co"></a><span class="who">Agent training</span></nav>
+<div class="preview" id="pv">Preview: test mode. No real payments and no emails are sent.</div>
+<main class="wrap">
+<div class="kick">For agents who serve federal employees</div>
+<h1>Federal Benefits Agent Training</h1>
+<p>Five topics in short lessons: FEHB, FEGLI, FSAFEDS, the TSP and FERS and CSRS retirement. Finish with a final exam and earn a Padua Co course certificate good for 2 years.</p>
+<div class="facts">
+<div><b>$10.99</b><small>one time</small></div>
+<div><b>6 months</b><small>of access</small></div>
+<div><b>108 lessons</b><small>in 29 modules</small></div>
+<div><b>2 years</b><small>certificate, then a refresher</small></div>
+</div>
+
+<section class="card" id="signin">
+<h2>Sign in or create your account</h2>
+<p>We email you a 6-digit code. No password needed.</p>
+<form id="f1">
+<label class="field"><span>Full name (as it should appear on your certificate)</span><input id="name" autocomplete="name" required maxlength="80"></label>
+<label class="field"><span>Email</span><input id="email" type="email" autocomplete="email" required></label>
+<button class="btn" type="submit">Send my code</button>
+<div class="msg" id="m1"></div>
+</form>
+<form id="f2" class="hide">
+<p id="sent">Enter the code we sent.</p>
+<div id="pvcode" class="hide"><p>Preview only: no email is sent yet, so here is your code.</p><div class="code" id="codebox"></div></div>
+<label class="field"><span>6-digit code</span><input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></label>
+<button class="btn" type="submit">Sign in</button>
+<button class="btn ghost" type="button" id="back">Use another email</button>
+<div class="msg" id="m2"></div>
+</form>
+</section>
+
+<p style="font-size:14px;color:#585858">This is a private training course offered by Padua Co. It is not issued, approved or endorsed by OPM, FRTIB, SSA or any government agency, and it is not a license or continuing education credit.</p>
+</main>
+<footer class="foot">Padua Co LLC is a private company, not a government agency. · <a href="/disclaimer">Disclosures, Privacy &amp; Terms</a> · <a href="/">Home</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function post(u,b){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong.');return j})})}
+fetch('/api/agent-me').then(function(r){return r.json()}).then(function(s){if(!s.preview)$('pv').classList.add('hide');if(s.signedIn)location.replace('/learn')});
+$('f1').addEventListener('submit',function(e){e.preventDefault();$('m1').textContent='';
+post('/api/agent-auth',{action:'start',email:$('email').value}).then(function(j){
+$('f1').classList.add('hide');$('f2').classList.remove('hide');$('sent').textContent='Enter the code sent to '+$('email').value+'.';
+if(j.previewCode){$('pvcode').classList.remove('hide');$('codebox').textContent=j.previewCode}
+$('code').focus()}).catch(function(err){$('m1').className='msg bad';$('m1').textContent=err.message})});
+$('f2').addEventListener('submit',function(e){e.preventDefault();$('m2').textContent='';
+post('/api/agent-auth',{action:'verify',email:$('email').value,name:$('name').value,code:$('code').value}).then(function(){location.href='/learn'})
+.catch(function(err){$('m2').className='msg bad';$('m2').textContent=err.message})});
+$('back').addEventListener('click',function(){$('f2').classList.add('hide');$('f1').classList.remove('hide')});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate — Padua Co</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/agent.css">
+<style>
+.cert{background:#fff;border:2px solid var(--gold);outline:6px solid #fff;box-shadow:0 0 0 8px var(--ink);border-radius:4px;padding:clamp(24px,5vw,56px);margin:34px auto;max-width:860px;text-align:center}
+.cert img{height:46px;margin-bottom:18px}
+.cert .t{font:600 13px var(--s);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d)}
+.cert .n{font-size:clamp(32px,6vw,52px);margin:16px 0 8px}
+.cert .c{font-size:22px;margin:8px 0 22px}
+.cert .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;font:15px var(--s);margin:18px 0}
+.cert .meta b{display:block;font:400 20px var(--f)}
+.cert .d{font:12px/1.5 var(--s);color:#585858;max-width:620px;margin:22px auto 0}
+.cert .v{font:13px var(--s);margin-top:12px;word-break:break-all}
+.actions{text-align:center;margin:10px 0 40px}
+@media print{body *{visibility:hidden!important}.cert,.cert *{visibility:visible!important}.cert{position:absolute;top:0;left:0;right:0;margin:0}body::after{content:none}}
+</style>
+</head>
+<body>
+<nav class="topnav"><a href="/learn"><img src="/assets/logo-white.png" alt="Padua Co"></a><span class="who"><a href="/learn">Back to my training</a></span></nav>
+<main class="wrap">
+<div id="none" class="card hide"><h2>No certificate yet</h2><p>Pass the final exam to earn your certificate.</p><p style="margin-top:12px"><a class="btn" href="/learn">Go to my training</a></p></div>
+<div id="cert" class="cert hide">
+<img src="/assets/logo-black.png" alt="Padua Co">
+<div class="t">Certificate of Completion</div>
+<div class="n" id="cn"></div>
+<p>has completed the course and passed the final exam for</p>
+<div class="c">Federal Benefits Agent Training</div>
+<div class="meta"><div>Issued<b id="ci"></b></div><div>Valid until<b id="ce"></b></div><div>Certificate ID<b id="cid"></b></div></div>
+<p class="d">This certificate shows completion of a private training course offered by Padua Co. It is not issued, approved or endorsed by OPM, FRTIB, SSA or any government agency, and it is not a license or continuing education credit. A refresher course is required to renew it after it expires.</p>
+<p class="v">Check this certificate at <span id="cv"></span></p>
+</div>
+<div class="actions hide" id="act"><button class="btn" onclick="print()">Print or save as PDF</button></div>
+</main>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function fmt(t){return new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}
+fetch('/api/agent-me').then(function(r){return r.json()}).then(function(s){
+if(!s.signedIn){location.replace('/agents');return}
+if(!s.cert){$('none').classList.remove('hide');return}
+$('cn').textContent=s.cert.name;$('ci').textContent=fmt(s.cert.issued);$('ce').textContent=fmt(s.cert.expires);$('cid').textContent=s.cert.id;
+var link=location.origin+'/verify?c='+encodeURIComponent(s.cert.token);
+var a=document.createElement('a');a.href=link;a.textContent=location.host+'/verify';$('cv').appendChild(a);
+$('cert').classList.remove('hide');$('act').classList.remove('hide')})})();
+</script>
+</body>
+</html>
