@@ -81,6 +81,7 @@ details[open] .body{max-height:300px;opacity:1}
 /* ── Scroll motion (fade up once, as each block comes into view) ── */
 html.pd-motion .rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease-out,transform .9s cubic-bezier(.22,.7,.2,1);transition-delay:var(--d,0s)}
 html.pd-motion .rv.in{opacity:1;transform:none}
+html.pd-motion .rv:not(.in){transition-delay:0s}
 @media(max-width:768px){html.pd-motion .rv{transition-delay:0s}}
 @media(prefers-reduced-motion:reduce){html.pd-motion:not(.pd-force) .rv{opacity:1;transform:none;transition:none}}
 
@@ -490,9 +491,13 @@ set(l)})();
 <script>
 (function(){
   var html=document.documentElement;if(!('IntersectionObserver' in window))return;
-  // Fade-up reveals: each block animates once, the first time it comes into view.
+  // Fade-up reveals: a block rises in as it comes into view, and sinks back out
+  // the same way when the visitor scrolls back up past it (it leaves at the bottom).
   if(html.classList.contains('pd-motion')){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.15});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting)e.target.classList.add('in');
+      else if(e.boundingClientRect.top>0)e.target.classList.remove('in');
+    })},{rootMargin:'0px 0px -12% 0px',threshold:.15});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
     // Safety net: if anything goes wrong, never leave a section hidden.
     setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')})},1500);
